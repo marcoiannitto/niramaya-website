@@ -431,15 +431,14 @@
     <p class="aevum-apply__subtitle">Your journey can start here. Apply to AEVUM, our guided 31-day metabolic reset. We begin with a private conversation to understand where you are today, and whether this is the right step forward.</p>
     <div class="aevum-apply__badge">
       <span class="aevum-apply__badge-dot"></span>
-      <span id="aevum-seats">Loading...</span>
+      <span id="aevum-seats">Limited places</span>
     </div>
   </header>
 
   <!-- Pricing -->
   <div class="aevum-apply__pricing" id="aevum-pricing">
     <div class="aevum-apply__pricing-label" id="aevum-pricing-label">Program investment</div>
-    <div class="aevum-apply__pricing-original" id="aevum-pricing-original">S$3,980</div>
-    <div class="aevum-apply__pricing-amount" id="aevum-pricing-amount">S$3,980</div>
+    <div class="aevum-apply__pricing-amount" id="aevum-pricing-amount">S$2,480</div>
     <p class="aevum-apply__pricing-note">Everything included. 31 days. Personally guided.</p>
   </div>
 
@@ -494,6 +493,18 @@
         <textarea class="aevum-apply__textarea" id="aevum-motivation" name="motivation" placeholder="What are you hoping to change?" rows="3"></textarea>
       </div>
 
+      <!-- Referral -->
+      <div class="aevum-apply__field">
+        <label class="aevum-apply__label" for="aevum-referred">Referred by someone? <span style="color: var(--muted-dk); font-size: 0.7rem; text-transform: none; letter-spacing: 0;">(optional)</span></label>
+        <input class="aevum-apply__input" type="text" id="aevum-referred" name="referred_by" placeholder="Their name" autocomplete="off" maxlength="120">
+      </div>
+
+      <!-- Honeypot: hidden from people, bots fill it -->
+      <div aria-hidden="true" style="position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden;">
+        <label for="aevum-website">Website</label>
+        <input type="text" id="aevum-website" name="website" tabindex="-1" autocomplete="off">
+      </div>
+
       <!-- Submit -->
       <button class="aevum-apply__submit" type="submit" id="aevum-submit">Submit your application</button>
 
@@ -515,45 +526,43 @@
 
 <script>
 const FORMSPREE_URL = 'https://formspree.io/f/mppqdklb';
-const WORKER_URL    = 'https://aevum-apply.marco-iannitto.workers.dev';
+const API_URL       = 'https://tasks.niramaya.sg/api/public'; // cohorts + applications (Niramaya Tasks admin)
 
 const form = document.getElementById('aevum-form');
 const status = document.getElementById('aevum-status');
 const submitBtn = document.getElementById('aevum-submit');
 const successEl = document.getElementById('aevum-success');
 
-// Fetch cohort data on load
+// Live cohort from the admin: name, dates, price, places left
 (async () => {
+  const seatsEl = document.getElementById('aevum-seats');
+  const day = (d) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
   try {
-    const res = await fetch(WORKER_URL);
+    const res = await fetch(API_URL + '/cohort');
     if (!res.ok) return;
     const data = await res.json();
-    if (data.cohort) {
-      document.getElementById('aevum-cohort-title').textContent = 'Apply for ' + data.cohort;
-      document.getElementById('aevum-seats').textContent = data.seats + ' seats remaining';
-
-      // Dynamic pricing
-      if (data.cohortPrice) {
-        const fmt = n => 'S$' + n.toLocaleString('en-SG');
-        document.getElementById('aevum-pricing-label').textContent = data.cohort + ' rate';
-        document.getElementById('aevum-pricing-original').style.display = 'block';
-        document.getElementById('aevum-pricing-amount').textContent = fmt(data.cohortPrice);
+    const c = data.cohort;
+    if (c) {
+      document.getElementById('aevum-cohort-title').textContent = (c.full ? 'Waitlist for ' : 'Apply for ') + c.name;
+      const left = c.full ? 'Full. Waitlist open' : (c.seats_left != null ? c.seats_left + (c.seats_left === 1 ? ' place left' : ' places left') : 'Limited places');
+      seatsEl.textContent = [left, c.start_date ? 'Starts ' + day(c.start_date) : '', c.apply_by && !c.full ? 'Apply by ' + day(c.apply_by) : ''].filter(Boolean).join(' · ');
+      if (c.price != null) {
+        document.getElementById('aevum-pricing-label').textContent = c.name + ' rate';
+        document.getElementById('aevum-pricing-amount').textContent = 'S$' + Number(c.price).toLocaleString('en-SG');
       }
+    } else {
+      seatsEl.textContent = 'Next cohort opening soon';
     }
-
-    // Past editions
-    if (data.pastCohorts && data.pastCohorts.length) {
+    if (data.past && data.past.length) {
       const list = document.getElementById('aevum-editions-list');
-      data.pastCohorts.forEach(c => {
+      data.past.forEach((name) => {
         const li = document.createElement('li');
-        li.textContent = c.name + ' · Full';
+        li.textContent = name + ' · Full';
         list.appendChild(li);
       });
       document.getElementById('aevum-editions').style.display = 'block';
     }
-  } catch (e) {
-    document.getElementById('aevum-seats').textContent = 'Limited seats';
-  }
+  } catch (e) { /* keep fallback text */ }
 })();
 
 form.addEventListener('submit', async (e) => {
@@ -569,31 +578,36 @@ form.addEventListener('submit', async (e) => {
     email: document.getElementById('aevum-email').value.trim(),
     phone: '+65 ' + document.getElementById('aevum-phone').value.trim(),
     readiness: document.getElementById('aevum-readiness').value,
-    motivation: document.getElementById('aevum-motivation').value.trim()
+    motivation: document.getElementById('aevum-motivation').value.trim(),
+    referred_by: document.getElementById('aevum-referred').value.trim(),
+    website: document.getElementById('aevum-website').value
   };
 
   try {
-    // Fire both in parallel: Formspree (email) + Worker (Airtable)
-    const [formspreeRes] = await Promise.all([
-      fetch(FORMSPREE_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(data)
-      }),
-      // Worker is fire-and-forget: don't block success on it
-      fetch(WORKER_URL, {
+    // Admin (CRM + follow-up task + email) and Formspree (backup email) in parallel. Success if either worked.
+    const [apiRes, formspreeRes] = await Promise.all([
+      fetch(API_URL + '/apply', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data)
-      }).catch(() => {})
+      }).catch(() => null),
+      data.website ? Promise.resolve(null) : fetch(FORMSPREE_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(data)
+      }).catch(() => null)
     ]);
 
-    if (!formspreeRes.ok) throw new Error('Submission failed');
+    if (apiRes && apiRes.status >= 400 && apiRes.status < 500 && apiRes.status !== 403) {
+      const b = await apiRes.json().catch(() => ({}));
+      throw new Error(b.error || 'Please check your details.');
+    }
+    if (!(apiRes && apiRes.ok) && !(formspreeRes && formspreeRes.ok)) throw new Error('Submission failed');
 
     form.style.display = 'none';
     successEl.style.display = 'block';
   } catch (err) {
-    status.textContent = 'Something went wrong. Please try again or message us on WhatsApp.';
+    status.textContent = err.message && err.message !== 'Submission failed' ? err.message : 'Something went wrong. Please try again or message us on WhatsApp.';
     status.className = 'aevum-apply__status aevum-apply__status--error';
     submitBtn.disabled = false;
     submitBtn.textContent = 'Submit your application';
