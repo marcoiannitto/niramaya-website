@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>AEVUM | Metabolic Reset Program by Niramaya</title>
-<meta name="description" content="A 31-day metabolic reset. Fat loss, not weight loss. Natural, no drugs. Limited to 20 founding members. Apply for Cohort 01.">
+<meta name="description" content="AEVUM, a guided 31-day metabolic reset in Singapore. Meals delivered, daily coaching, limited places per cohort. Apply now.">
 <meta property="og:title" content="AEVUM | Metabolic Reset Program">
 <meta property="og:description" content="31 days to reset your metabolism. Naturally. Limited seats.">
 <meta property="og:type" content="website">
@@ -129,6 +129,7 @@ p { color: var(--ink-soft); }
 .hero__line { width: 52px; height: 1px; margin: 20px auto 24px; background: var(--gold); opacity: 0; animation: fadeUp 1s var(--ease) 1s forwards, heroGlow 4s ease-in-out 2s infinite; box-shadow: 0 0 20px rgba(176,141,46,.4); }
 @keyframes heroGlow { 0%, 100% { box-shadow: 0 0 20px rgba(176,141,46,.3); } 50% { box-shadow: 0 0 36px rgba(176,141,46,.6); } }
 .hero__sub { font-size: 1rem; color: var(--muted); letter-spacing: 0.08em; opacity: 0; animation: fadeUp 1s var(--ease) 1.2s forwards; }
+.hero__cohort { margin: 18px auto 0; font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-light, #d8b95e); opacity: 0; animation: fadeUp 1s var(--ease) 1.6s forwards; }
 .hero__sub2 { font-size: clamp(0.85rem, 2vw, 1rem); color: var(--ink-soft); margin-top: 12px; opacity: 0; animation: fadeUp 1s var(--ease) 1.4s forwards; }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 .btn { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-heading); font-size: 0.85rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); background: var(--gold); padding: 16px 44px; border-radius: 100px; border: none; cursor: pointer; font-family: inherit; transition: transform 0.3s var(--ease), background 0.3s, box-shadow 0.3s; box-shadow: 0 12px 34px -12px rgba(176,141,46,.7); }
@@ -374,7 +375,8 @@ p { color: var(--ink-soft); }
     <div class="hero__line"></div>
     <p class="hero__sub">A metabolic reset by Niramaya.</p>
     <p class="hero__sub2">Reclaim the body you were meant to keep.</p>
-    <a href="/apply/" class="btn btn--hero">Apply for Cohort 01</a>
+    <p class="hero__cohort" id="hero-cohort" hidden></p>
+    <a href="/apply/" class="btn btn--hero js-apply-label">Apply now</a>
   </div>
   <div class="scroll-cue"><span>Scroll</span><span class="bar"></span></div>
 </header>
@@ -433,7 +435,7 @@ p { color: var(--ink-soft); }
   <div class="w" style="max-width:640px;">
     <div class="proof__personal">
       <span class="ey rv">The proof</span>
-      <h2 class="proof__label rv rv-d1">13 days. My own body.</h2>
+      <h2 class="proof__label rv rv-d1">My own body, first.</h2>
       <div class="proof__stats rv rv-d2">
         <div class="proof__stat">
           <span class="proof__stat-num">-4.9 kg</span>
@@ -468,11 +470,11 @@ p { color: var(--ink-soft); }
         <p style="text-align:center; margin-top:12px; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted);">Sep 14</p>
       </div>
     </div>
-    <p style="text-align:center; margin-top:20px; font-family:var(--font-heading); font-size:0.9rem; color:var(--muted-dk); letter-spacing:.06em;">Marco · 13 days</p>
+    <p style="text-align:center; margin-top:20px; font-family:var(--font-heading); font-size:0.9rem; color:var(--muted-dk); letter-spacing:.06em;">Marco · Sep 2026</p>
 
     <div class="proof__pattern rv" style="margin-top:48px;">
       <h3 class="proof__pattern-title">The pattern.</h3>
-      <p class="proof__pattern-body">Up to 4 kg of fat in 13 days. Muscle intact. Every result verified by clinical-grade body scan.</p>
+      <p class="proof__pattern-body">Fat down. Muscle kept. The same pattern in every participant so far.</p>
     </div>
   </div>
 </section>
@@ -567,7 +569,7 @@ p { color: var(--ink-soft); }
     </div>
 
     <div class="results__footer rv">
-      <p>Every result verified by InBody clinical scan.</p>
+      <p>Past AEVUM participants. Individual results vary.</p>
     </div>
   </div>
 </section>
@@ -646,7 +648,7 @@ p { color: var(--ink-soft); }
       </div>
       <div class="program__phase rv rv-d2">
         <h3 class="program__phase-name">Stabilization (21 days)</h3>
-        <p class="program__phase-desc">Food returns gradually. Your body learns to hold its new composition. No rebound.</p>
+        <p class="program__phase-desc">Food returns gradually. Your body learns to hold its new composition, built to help results last.</p>
       </div>
     </div>
 
@@ -693,7 +695,7 @@ p { color: var(--ink-soft); }
   <div class="w" style="max-width:640px; text-align:center;">
     <span class="ey rv" style="color:var(--gold-deep);">After day 31</span>
     <h2 class="rv rv-d1" style="color:var(--paper-ink); font-family:var(--font-heading); font-size:clamp(1.4rem,3.5vw,2rem); font-weight:400; margin-bottom:24px;">The program ends. The results don't.</h2>
-    <p class="rv rv-d2" style="color:#5b544a; max-width:500px; margin:0 auto; font-size:1.05rem; line-height:1.7;">By day 31, your metabolism has learned a new baseline. You return to eating normally. The composition holds.</p>
+    <p class="rv rv-d2" style="color:#5b544a; max-width:500px; margin:0 auto; font-size:1.05rem; line-height:1.7;">By day 31, your metabolism has learned a new baseline. You return to eating normally, with the habits and the app to keep your results.</p>
     <p class="rv rv-d3" style="color:var(--paper-ink); max-width:500px; margin:24px auto 0; font-size:1.05rem; line-height:1.7;">Your commitment is the only thing we ask for. Everything else, we handle.</p>
   </div>
 </section>
@@ -702,7 +704,7 @@ p { color: var(--ink-soft); }
 <section class="sec price">
   <div class="w" style="max-width:640px;">
     <div class="rv rv-d1">
-      <div class="price__amount">S$3,980</div>
+      <div class="price__amount" id="price-amount">S$2,480</div>
     </div>
     <p class="price__desc rv rv-d1">Meals. Coaching. Science. 31 days. Nothing left for you to arrange.</p>
 
@@ -711,10 +713,10 @@ p { color: var(--ink-soft); }
     </ul>
 
     <div style="max-width:500px; margin:0 auto;">
-      <h3 class="price__early-label rv rv-d2">Founding cohort. S$2,980 until December.</h3>
+      <h3 class="price__early-label rv rv-d2" id="price-label">Limited places per cohort.</h3>
       <div class="price__badge rv rv-d2" id="aevum-price-badge">
         <span class="price__badge-dot"></span>
-        <span id="aevum-price-seats">Loading...</span>
+        <span id="aevum-price-seats">Limited places</span>
       </div>
     </div>
   </div>
@@ -758,7 +760,7 @@ p { color: var(--ink-soft); }
 
 <!-- ═══ STICKY MOBILE CTA ═══ -->
 <div class="sticky" id="sticky">
-  <a href="/apply/">Apply for Cohort 01 <span>&rarr;</span></a>
+  <a href="/apply/"><span class="js-apply-label">Apply now</span> <span>&rarr;</span></a>
 </div>
 
 <script>
@@ -791,18 +793,27 @@ function onScroll() {
 window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
-/* === Seat counter === */
+/* === Live cohort from the admin (tasks.niramaya.sg): name, dates, price, places left === */
 (async function() {
+  var API = 'https://tasks.niramaya.sg/api/public/cohort';
+  var seatsEl = document.getElementById('aevum-price-seats');
+  function day(d) { return new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }); }
+  function money(n) { return 'S$' + Number(n).toLocaleString('en-SG', { maximumFractionDigits: 0 }); }
   try {
-    var res = await fetch('https://aevum-apply.marco-iannitto.workers.dev');
+    var res = await fetch(API);
     if (!res.ok) return;
     var data = await res.json();
-    if (data.seats != null) {
-      document.getElementById('aevum-price-seats').textContent = data.seats + ' seats remaining';
-    }
-  } catch(e) {
-    document.getElementById('aevum-price-seats').textContent = 'Limited seats';
-  }
+    var c = data.cohort;
+    if (!c) { seatsEl.textContent = 'Next cohort opening soon'; return; }
+    if (c.price != null) document.getElementById('price-amount').textContent = money(c.price);
+    document.getElementById('price-label').textContent = c.name + (c.start_date ? '. Starts ' + day(c.start_date) + '.' : '.');
+    var left = c.full ? 'Full. Apply for the waitlist' : (c.seats_left != null ? c.seats_left + (c.seats_left === 1 ? ' place left' : ' places left') : 'Limited places');
+    seatsEl.textContent = left + (c.apply_by && !c.full ? ' · Apply by ' + day(c.apply_by) : '');
+    var hero = document.getElementById('hero-cohort');
+    hero.textContent = [c.name, c.start_date && c.end_date ? day(c.start_date) + ' to ' + day(c.end_date) : '', c.full ? 'Waitlist open' : (c.seats_left != null ? left : '')].filter(Boolean).join(' · ');
+    hero.hidden = false;
+    document.querySelectorAll('.js-apply-label').forEach(function(el) { el.textContent = c.full ? 'Join the waitlist' : 'Apply for ' + c.name; });
+  } catch (e) { /* keep the static fallback text */ }
 })();
 </script>
 
