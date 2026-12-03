@@ -473,16 +473,14 @@
         </div>
       </div>
 
-      <!-- Readiness -->
+      <!-- Cohort choice (filled from the admin's open cohorts) -->
       <div class="aevum-apply__field">
-        <label class="aevum-apply__label" for="aevum-readiness">When would you like to start? <span>*</span></label>
+        <label class="aevum-apply__label" for="aevum-cohort">Which cohort? <span>*</span></label>
         <div class="aevum-apply__select-wrap">
-          <select class="aevum-apply__select" id="aevum-readiness" name="readiness" required>
+          <select class="aevum-apply__select" id="aevum-cohort" name="cohort_id" required>
             <option value="" disabled selected>Select one</option>
-            <option value="I'm ready now">I'm ready now</option>
-            <option value="Within the next 30 days">Within the next 30 days</option>
-            <option value="In 2-3 months">In 2-3 months</option>
-            <option value="Just exploring">Just exploring</option>
+            <option value="next">The next cohort</option>
+            <option value="none">Not sure yet, keep me posted</option>
           </select>
         </div>
       </div>
@@ -516,8 +514,8 @@
       <div class="aevum-apply__success-icon">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
       </div>
-      <h3>Application received</h3>
-      <p>We'll review your application and reach out via WhatsApp within 48 hours.</p>
+      <h3 id="aevum-success-title">Application received</h3>
+      <p id="aevum-success-text">We'll review your application and reach out via WhatsApp within 48 hours.</p>
     </div>
   </div>
 
@@ -542,6 +540,21 @@ const successEl = document.getElementById('aevum-success');
     if (!res.ok) return;
     const data = await res.json();
     const c = data.cohort;
+    // Cohort choices: one per open cohort, then "keep me posted"
+    if (data.cohorts && data.cohorts.length) {
+      const sel = document.getElementById('aevum-cohort');
+      sel.querySelector('option[value="next"]').remove();
+      const none = sel.querySelector('option[value="none"]');
+      const wanted = new URLSearchParams(location.search).get('cohort');
+      data.cohorts.forEach((x) => {
+        const o = document.createElement('option');
+        o.value = x.id;
+        const left = x.full ? 'full, join the waitlist' : (x.seats_left != null ? x.seats_left + (x.seats_left === 1 ? ' place left' : ' places left') : '');
+        o.textContent = [x.name, x.start_date && x.end_date ? day(x.start_date) + ' to ' + day(x.end_date) : '', left].filter(Boolean).join(' · ');
+        if (wanted && (wanted === x.id || wanted.toLowerCase() === x.name.toLowerCase())) o.selected = true;
+        sel.insertBefore(o, none);
+      });
+    }
     if (c) {
       document.getElementById('aevum-cohort-title').textContent = (c.full ? 'Waitlist for ' : 'Apply for ') + c.name;
       const left = c.full ? 'Full. Waitlist open' : (c.seats_left != null ? c.seats_left + (c.seats_left === 1 ? ' place left' : ' places left') : 'Limited places');
@@ -565,6 +578,11 @@ const successEl = document.getElementById('aevum-success');
   } catch (e) { /* keep fallback text */ }
 })();
 
+// Button wording follows the choice
+document.getElementById('aevum-cohort').addEventListener('change', (e) => {
+  submitBtn.textContent = e.target.value === 'none' ? 'Keep me posted' : 'Submit your application';
+});
+
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   submitBtn.disabled = true;
@@ -577,7 +595,8 @@ form.addEventListener('submit', async (e) => {
     _replyto: document.getElementById('aevum-email').value.trim(),
     email: document.getElementById('aevum-email').value.trim(),
     phone: '+65 ' + document.getElementById('aevum-phone').value.trim(),
-    readiness: document.getElementById('aevum-readiness').value,
+    cohort_id: document.getElementById('aevum-cohort').value,
+    readiness: document.getElementById('aevum-cohort').value === 'none' ? 'Just browsing' : (document.getElementById('aevum-cohort').selectedOptions[0] || {}).textContent,
     motivation: document.getElementById('aevum-motivation').value.trim(),
     referred_by: document.getElementById('aevum-referred').value.trim(),
     website: document.getElementById('aevum-website').value
@@ -604,13 +623,17 @@ form.addEventListener('submit', async (e) => {
     }
     if (!(apiRes && apiRes.ok) && !(formspreeRes && formspreeRes.ok)) throw new Error('Submission failed');
 
+    if (data.cohort_id === 'none') {
+      document.getElementById('aevum-success-title').textContent = "You're on the list";
+      document.getElementById('aevum-success-text').textContent = "We'll keep you posted on the next cohort via WhatsApp. No commitment.";
+    }
     form.style.display = 'none';
     successEl.style.display = 'block';
   } catch (err) {
     status.textContent = err.message && err.message !== 'Submission failed' ? err.message : 'Something went wrong. Please try again or message us on WhatsApp.';
     status.className = 'aevum-apply__status aevum-apply__status--error';
     submitBtn.disabled = false;
-    submitBtn.textContent = 'Submit your application';
+    submitBtn.textContent = document.getElementById('aevum-cohort').value === 'none' ? 'Keep me posted' : 'Submit your application';
   }
 });
 </script>
