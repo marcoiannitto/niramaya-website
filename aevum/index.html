@@ -459,6 +459,78 @@ p { color: var(--ink-soft); }
 .ccard__chart.in .cline { stroke-dashoffset: 0; } .ccard__chart.in .ca, .ccard__chart.in .cend { opacity: 1; }
 .ccard__chartcap { position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font-size: 8.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted-dk); }
 @media (prefers-reduced-motion: reduce) { .ccard__chart .cline { stroke-dashoffset: 0; } .ccard__chart .ca, .ccard__chart .cend { opacity: 1; } }
+
+/* results summary + flip wall */
+.sum { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; max-width: 760px; margin: 50px auto 0; text-align: center; }
+.sum__n { display: block; font-family: var(--font-heading); font-size: clamp(2rem, 6vw, 3.6rem); line-height: 1; }
+.sum__l { display: block; margin-top: 10px; font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.wall { display: grid; gap: 16px; margin-top: 56px; grid-template-columns: repeat(4, minmax(0,1fr)); }
+@media (max-width: 900px) { .wall { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 74%; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 24px 16px; margin-left: -24px; margin-right: -24px; scrollbar-width: none; } .wall::-webkit-scrollbar { display: none; } .fc { scroll-snap-align: center; } }
+.fc { position: relative; display: block; aspect-ratio: 2 / 3; perspective: 1200px; border: 0; padding: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; transition-delay: var(--d); }
+.fc__in { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 1s var(--ease-out); }
+.fc.flip .fc__in { transform: rotateY(180deg); }
+.fc__face { position: absolute; inset: 0; border-radius: 18px; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; border: 1px solid rgba(216,185,94,.2); display: flex; flex-direction: column; padding: 18px; background: #161513; }
+.fc__front { justify-content: flex-end; }
+.fc__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) brightness(.32) contrast(1.1); transition: transform 1.2s var(--ease-out), filter .8s; z-index: 0; }
+.fc__bg--line svg { position: absolute; left: 6%; right: 6%; top: 18%; width: 88%; height: 46%; opacity: .55; }
+.fc__bg--line svg text { display: none; }
+.fc__bg--line { background: radial-gradient(120% 80% at 80% 10%, rgba(216,185,94,.18), transparent 60%), linear-gradient(160deg, #1d1b17, #121110); }
+.fc:hover .fc__bg { transform: scale(1.06); filter: grayscale(.6) brightness(.4) contrast(1.1); }
+.fc__front::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,14,13,.2) 0%, rgba(15,14,13,.15) 40%, rgba(15,14,13,.9) 100%); z-index: 0; }
+.fc__front > *:not(.fc__bg) { position: relative; z-index: 1; }
+.fc__tag { position: absolute !important; top: 16px; left: 18px; font-size: .64rem; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-light); border: 1px solid rgba(216,185,94,.35); padding: 4px 9px; border-radius: 100px; background: rgba(15,14,13,.5); }
+.fc__stat { font-family: var(--font-heading); font-size: clamp(2rem, 3.2vw, 2.6rem); line-height: 1; color: var(--gold-light); text-shadow: 0 0 30px rgba(216,185,94,.35); }
+.fc__lab { font-size: .66rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-top: 8px; }
+.fc__name { font-family: var(--font-heading); color: #fff; font-size: 1.05rem; margin-top: 14px; }
+.fc__hint { font-size: .62rem; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.35); margin-top: 6px; }
+.fc__back { transform: rotateY(180deg); background: linear-gradient(170deg, #1d1b17, #121110); border-color: rgba(216,185,94,.45); gap: 10px; padding: 12px 14px 16px; }
+.fc__ba { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; flex: 0 0 auto; }
+.fc__ba figure { position: relative; margin: 0; border-radius: 9px; overflow: hidden; aspect-ratio: 3/4; }
+.fc__ba img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(.4) brightness(.9); }
+.fc__ba figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 8px 0 5px; text-align: center; font-size: 8.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); background: linear-gradient(0deg, rgba(15,14,13,.85), transparent); }
+.fc__chart { margin-bottom: 0 !important; }
+.fc__meta { font-size: .72rem; color: var(--muted); } .fc__meta b { color: var(--gold-light); font-weight: 500; }
+.fc__q { font-family: var(--font-heading); font-style: italic; font-size: .82rem; line-height: 1.45; color: var(--ink-soft); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 7; -webkit-box-orient: vertical; }
+.fc__back .fc__name { margin-top: auto; font-size: .9rem; }
+.fc--you .fc__front { justify-content: center; align-items: flex-start; border: 1px dashed rgba(216,185,94,.55); background: radial-gradient(120% 70% at 50% 0%, rgba(216,185,94,.16), transparent 60%), #141311; }
+.fc--you .fc__front::after { display: none; }
+.fc__stat--you { font-size: clamp(1.8rem, 2.8vw, 2.3rem); color: #fff; text-shadow: none; }
+.fc__cta { margin-top: 22px; display: inline-flex; gap: 10px; align-items: center; font-family: var(--font-heading); font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); background: var(--gold); padding: 12px 22px; border-radius: 100px; }
+.fc--you:hover .fc__front { border-style: solid; }
+.fc:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 4px; border-radius: 18px; }
+/* compact timeline */
+.tline { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); margin: 70px auto 0; max-width: 860px; }
+.tline__track { position: absolute; left: 12.5%; right: 12.5%; top: 6px; height: 1px; background: rgba(216,185,94,.18); }
+.tline__fill { position: absolute; inset: 0; transform-origin: left; transform: scaleX(0); background: linear-gradient(90deg, var(--gold), var(--gold-light)); box-shadow: 0 0 10px rgba(216,185,94,.7); transition: transform 2.2s var(--ease-out) .3s; }
+.tline.in .tline__fill { transform: none; }
+.tline__n { position: relative; text-align: center; padding-top: 26px; }
+.tline__dot { position: absolute; top: 0; left: 50%; width: 13px; height: 13px; margin-left: -6.5px; border-radius: 50%; background: var(--ink); border: 1px solid var(--gold-light); transition: background .5s, box-shadow .5s; }
+.tline.in .tline__n .tline__dot { background: var(--gold); box-shadow: 0 0 12px rgba(216,185,94,.6); }
+.tline.in .tline__n:nth-child(3) .tline__dot { transition-delay: .9s; } .tline.in .tline__n:nth-child(4) .tline__dot { transition-delay: 1.5s; }
+.tline__n--next .tline__dot { animation: livePulse 2.4s ease-in-out infinite; background: var(--gold-light) !important; }
+.tline__n b { display: block; font-family: var(--font-heading); font-weight: 400; color: #fff; font-size: clamp(.8rem, 2vw, 1rem); }
+.tline__n i { display: block; font-style: normal; font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+.tline__n--next b { color: var(--gold-light); }
+@media (prefers-reduced-motion: reduce) { .fc__in { transition: none; } }
+
+.wallbar { display: none; }
+@media (max-width: 900px) {
+  .wallbar { display: flex; align-items: center; gap: 14px; margin-top: 6px; }
+  .wallbar::before { content: ""; flex: 1; height: 2px; background: rgba(255,255,255,.08); border-radius: 2px; }
+  .wallbar__fill { position: absolute; }
+  .wallbar { position: relative; }
+  .wallbar__fill { left: 0; top: 50%; height: 2px; margin-top: -1px; width: calc(100% - 110px); transform-origin: left; transform: scaleX(.125); background: var(--gold-light); box-shadow: 0 0 8px rgba(216,185,94,.6); border-radius: 2px; transition: transform .3s; }
+  .wallbar__k { flex: 0 0 96px; text-align: right; font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .grain { display: none; }
+}
+
+@media (max-width: 720px) {
+  .futures__pair { width: 92vw; height: min(62vh, 560px); margin-top: -8vh; }
+  .fut { left: 0 !important; right: 0 !important; width: 100%; height: 50%; bottom: auto; }
+  .fut--a { top: 0; } .fut--b { top: 50%; }
+  .fut img { object-position: center 40%; }
+  .futures__caption { bottom: calc(96px + 2vh); font-size: .95rem; }
+}
 </style>
 </head>
 <body class="loading">
@@ -582,68 +654,142 @@ p { color: var(--ink-soft); }
   <div class="w">
     <div class="center">
       <span class="ey rv">The journey so far</span>
-      <h2 class="results__title split">Three cohorts completed.</h2>
-      <h2 class="results__title"><span class="gold-text split">The next one is open.</span></h2>
+      <h2 class="results__title split">Small by design.</h2>
+      <h2 class="results__title"><span class="gold-text split">Every participant guided personally.</span></h2>
     </div>
-
-    <div class="timeline" id="timeline">
-      <div class="timeline__rail"></div><div class="timeline__fill" id="tlFill"></div>
-
-      <div class="cohort rv">
-        <span class="cohort__dot"></span>
-        <div class="cohort__head"><h3 class="cohort__title">Cohort 01</h3><span class="cohort__meta">August 2026 · 2 participants · Completed</span></div>
-        <div class="cohort__row">
-          <article class="ccard">
-            <div class="ccard__photos"><figure><img src="../Images/landing/before-front1.jpg" alt="Marco before" loading="lazy"><figcaption>Before</figcaption></figure><figure><img src="../Images/landing/after-front1.jpg" alt="Marco after" loading="lazy"><figcaption>After</figcaption></figure></div>
-            <div class="ccard__stat">-4.9 kg</div><div class="ccard__label">Body fat</div><p class="ccard__sub">13-day Reset</p>
-            <p class="ccard__name">Marco, founder</p>
-          </article>
-          <article class="ccard">
-            <div class="ccard__photos"><figure><img src="../Images/landing/before-front2.jpg" alt="Jane before" loading="lazy"><figcaption>Before</figcaption></figure><figure><img src="../Images/landing/after-front2.jpg" alt="Jane after" loading="lazy"><figcaption>After</figcaption></figure></div>
-            <div class="ccard__stat">-3.5 kg</div><div class="ccard__label">Body fat</div>
-            <p class="ccard__quote">"I feel this is a new start."</p>
-            <p class="ccard__name">Jane, 34</p>
-          </article>
-        </div>
-      </div>
-
-      <div class="cohort rv">
-        <span class="cohort__dot"></span>
-        <div class="cohort__head"><h3 class="cohort__title">Cohort 02</h3><span class="cohort__meta">October 2026 · 3 participants · Completed</span></div>
-        <div class="cohort__row">
-          <article class="ccard">
-            <div class="ccard__photos"><figure><img src="../Images/landing/before-front3.jpg" alt="Emilio before" loading="lazy"><figcaption>Before</figcaption></figure><figure><img src="../Images/landing/after-front3.jpg" alt="Emilio after" loading="lazy"><figcaption>After</figcaption></figure></div>
-            <div class="ccard__stat">-3.8 kg</div><div class="ccard__label">Body fat</div>
-            <p class="ccard__quote">"I used to need 30 minutes to get going. Now I wake up and feel great."</p>
-            <p class="ccard__name">Emilio, 69</p>
-          </article>
-          <article class="ccard">
-            <div class="ccard__photos"><figure><img src="../Images/landing/before-front4.jpg" alt="Gabriella before" loading="lazy"><figcaption>Before</figcaption></figure><figure><img src="../Images/landing/after-front4.jpg" alt="Gabriella after" loading="lazy"><figcaption>After</figcaption></figure></div>
-            <div class="ccard__stat">-2.7 kg</div><div class="ccard__label">Body fat</div>
-            <p class="ccard__quote">"I haven't felt this good since before giving birth to my children."</p>
-            <p class="ccard__name">Gabriella, 72</p>
-          </article>
-          <article class="ccard">
-            <div class="ccard__photos"><figure><img src="../Images/landing/before-front5.jpg" alt="Dillon before" loading="lazy"><figcaption>Before</figcaption></figure><figure><img src="../Images/landing/after-front5.jpg" alt="Dillon after" loading="lazy"><figcaption>After</figcaption></figure></div>
-            <div class="ccard__stat">-4.3 kg</div><div class="ccard__label">Body fat</div>
-            <p class="ccard__quote">"I have failed so many diets. I was surprised by how easy it's been to stick to the program."</p>
-            <p class="ccard__name">Dillon, 44</p>
-          </article>
-        </div>
-      </div>
-
-      <div class="cohort rv">
-        <span class="cohort__dot"></span>
-        <div class="cohort__head"><h3 class="cohort__title">Cohort 03</h3><span class="cohort__meta">November 2026 · 2 participants · Completed</span></div>
-        <div class="cohort__row">
-          <article class="ccard">
-            <div class="ccard__photos"><figure><img src="../Images/landing/joanne-before-side.jpg" alt="Joanne before" loading="lazy"><figcaption>Before</figcaption></figure><figure><img src="../Images/landing/joanne-after-side.jpg" alt="Joanne after" loading="lazy"><figcaption>After</figcaption></figure></div>
-            <div class="ccard__stat">-4.5 kg</div><div class="ccard__label">Weight</div><p class="ccard__sub">-7 cm waist · 3 weeks</p>
-            <p class="ccard__quote">"What impressed me most was that I didn't have to starve myself or survive on juices. I could still enjoy real, warm, home-cooked meals with vegetables, tofu and meat. It was a surprisingly enjoyable and sustainable experience!"</p>
-            <p class="ccard__name">Joanne, 61</p>
-          </article>
-          <article class="ccard">
-            <div class="ccard__chart" aria-label="Bill's weight in the Niramaya app: 86.2 kg on day 1, 81.7 kg on day 18">
+    <div class="sum">
+      <div class="sum__i rv"><span class="sum__n gold-text" data-count="3">3</span><span class="sum__l">Cohorts completed</span></div>
+      <div class="sum__i rv rv-d1"><span class="sum__n gold-text" data-count="7">7</span><span class="sum__l">Participants</span></div>
+      <div class="sum__i rv rv-d2"><span class="sum__n gold-text">34 to 72</span><span class="sum__l">Ages</span></div>
+    </div>
+    <div class="wall" id="wall">
+        <button class="fc rv" type="button" aria-pressed="false" aria-label="Marco, founder, -4.9 kg body fat. Show details" style="--d:0ms">
+          <span class="fc__in">
+            <span class="fc__face fc__front"><img class="fc__bg" src="../Images/landing/after-front1.jpg" alt="" loading="lazy">
+              <span class="fc__tag">Cohort 01 · Aug</span>
+              <span class="fc__stat">-4.9 kg</span>
+              <span class="fc__lab">Body fat</span>
+              <span class="fc__name">Marco, founder</span>
+              <span class="fc__hint">Tap to see more</span>
+            </span>
+            <span class="fc__face fc__back">
+              <div class="fc__ba"><figure><img src="../Images/landing/before-front1.jpg" alt="Marco before" loading="lazy"><figcaption>Before</figcaption></figure><figure><img src="../Images/landing/after-front1.jpg" alt="Marco after" loading="lazy"><figcaption>After</figcaption></figure></div>
+              <span class="fc__meta"><b>-4.9 kg</b> body fat · 13-day Reset</span>
+              
+              <span class="fc__name">Marco, founder</span>
+            </span>
+          </span>
+        </button>
+        <button class="fc rv" type="button" aria-pressed="false" aria-label="Jane, 34, -3.5 kg body fat. Show details" style="--d:70ms">
+          <span class="fc__in">
+            <span class="fc__face fc__front"><img class="fc__bg" src="../Images/landing/after-front2.jpg" alt="" loading="lazy">
+              <span class="fc__tag">Cohort 01 · Aug</span>
+              <span class="fc__stat">-3.5 kg</span>
+              <span class="fc__lab">Body fat</span>
+              <span class="fc__name">Jane, 34</span>
+              <span class="fc__hint">Tap to see more</span>
+            </span>
+            <span class="fc__face fc__back">
+              <div class="fc__ba"><figure><img src="../Images/landing/before-front2.jpg" alt="Jane before" loading="lazy"><figcaption>Before</figcaption></figure><figure><img src="../Images/landing/after-front2.jpg" alt="Jane after" loading="lazy"><figcaption>After</figcaption></figure></div>
+              <span class="fc__meta"><b>-3.5 kg</b> body fat</span>
+              <p class="fc__q">"I feel this is a new start."</p>
+              <span class="fc__name">Jane, 34</span>
+            </span>
+          </span>
+        </button>
+        <button class="fc rv" type="button" aria-pressed="false" aria-label="Emilio, 69, -3.8 kg body fat. Show details" style="--d:140ms">
+          <span class="fc__in">
+            <span class="fc__face fc__front"><img class="fc__bg" src="../Images/landing/after-front3.jpg" alt="" loading="lazy">
+              <span class="fc__tag">Cohort 02 · Oct</span>
+              <span class="fc__stat">-3.8 kg</span>
+              <span class="fc__lab">Body fat</span>
+              <span class="fc__name">Emilio, 69</span>
+              <span class="fc__hint">Tap to see more</span>
+            </span>
+            <span class="fc__face fc__back">
+              <div class="fc__ba"><figure><img src="../Images/landing/before-front3.jpg" alt="Emilio before" loading="lazy"><figcaption>Before</figcaption></figure><figure><img src="../Images/landing/after-front3.jpg" alt="Emilio after" loading="lazy"><figcaption>After</figcaption></figure></div>
+              <span class="fc__meta"><b>-3.8 kg</b> body fat</span>
+              <p class="fc__q">"I used to need 30 minutes to get going. Now I wake up and feel great."</p>
+              <span class="fc__name">Emilio, 69</span>
+            </span>
+          </span>
+        </button>
+        <button class="fc rv" type="button" aria-pressed="false" aria-label="Gabriella, 72, -2.7 kg body fat. Show details" style="--d:210ms">
+          <span class="fc__in">
+            <span class="fc__face fc__front"><img class="fc__bg" src="../Images/landing/after-front4.jpg" alt="" loading="lazy">
+              <span class="fc__tag">Cohort 02 · Oct</span>
+              <span class="fc__stat">-2.7 kg</span>
+              <span class="fc__lab">Body fat</span>
+              <span class="fc__name">Gabriella, 72</span>
+              <span class="fc__hint">Tap to see more</span>
+            </span>
+            <span class="fc__face fc__back">
+              <div class="fc__ba"><figure><img src="../Images/landing/before-front4.jpg" alt="Gabriella before" loading="lazy"><figcaption>Before</figcaption></figure><figure><img src="../Images/landing/after-front4.jpg" alt="Gabriella after" loading="lazy"><figcaption>After</figcaption></figure></div>
+              <span class="fc__meta"><b>-2.7 kg</b> body fat</span>
+              <p class="fc__q">"I haven't felt this good since before giving birth to my children."</p>
+              <span class="fc__name">Gabriella, 72</span>
+            </span>
+          </span>
+        </button>
+        <button class="fc rv" type="button" aria-pressed="false" aria-label="Dillon, 44, -4.3 kg body fat. Show details" style="--d:280ms">
+          <span class="fc__in">
+            <span class="fc__face fc__front"><img class="fc__bg" src="../Images/landing/after-front5.jpg" alt="" loading="lazy">
+              <span class="fc__tag">Cohort 02 · Oct</span>
+              <span class="fc__stat">-4.3 kg</span>
+              <span class="fc__lab">Body fat</span>
+              <span class="fc__name">Dillon, 44</span>
+              <span class="fc__hint">Tap to see more</span>
+            </span>
+            <span class="fc__face fc__back">
+              <div class="fc__ba"><figure><img src="../Images/landing/before-front5.jpg" alt="Dillon before" loading="lazy"><figcaption>Before</figcaption></figure><figure><img src="../Images/landing/after-front5.jpg" alt="Dillon after" loading="lazy"><figcaption>After</figcaption></figure></div>
+              <span class="fc__meta"><b>-4.3 kg</b> body fat</span>
+              <p class="fc__q">"I have failed so many diets. I was surprised by how easy it's been to stick to the program."</p>
+              <span class="fc__name">Dillon, 44</span>
+            </span>
+          </span>
+        </button>
+        <button class="fc rv" type="button" aria-pressed="false" aria-label="Joanne, 61, -4.5 kg weight. Show details" style="--d:350ms">
+          <span class="fc__in">
+            <span class="fc__face fc__front"><img class="fc__bg" src="../Images/landing/joanne-after-side.jpg" alt="" loading="lazy">
+              <span class="fc__tag">Cohort 03 · Nov</span>
+              <span class="fc__stat">-4.5 kg</span>
+              <span class="fc__lab">Weight</span>
+              <span class="fc__name">Joanne, 61</span>
+              <span class="fc__hint">Tap to see more</span>
+            </span>
+            <span class="fc__face fc__back">
+              <div class="fc__ba"><figure><img src="../Images/landing/joanne-before-side.jpg" alt="Joanne before" loading="lazy"><figcaption>Before</figcaption></figure><figure><img src="../Images/landing/joanne-after-side.jpg" alt="Joanne after" loading="lazy"><figcaption>After</figcaption></figure></div>
+              <span class="fc__meta"><b>-4.5 kg</b> weight · -7 cm waist · 3 weeks</span>
+              <p class="fc__q">"What impressed me most was that I didn't have to starve myself or survive on juices. I could still enjoy real, warm, home-cooked meals with vegetables, tofu and meat. It was a surprisingly enjoyable and sustainable experience!"</p>
+              <span class="fc__name">Joanne, 61</span>
+            </span>
+          </span>
+        </button>
+        <button class="fc rv" type="button" aria-pressed="false" aria-label="Bill, 68, -4.5 kg weight. Show details" style="--d:420ms">
+          <span class="fc__in">
+            <span class="fc__face fc__front"><div class="fc__bg fc__bg--line"><svg viewBox="0 0 300 200" preserveAspectRatio="none" role="img">
+                <defs><linearGradient id="billFill2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8b95e" stop-opacity=".28"/><stop offset="1" stop-color="#d8b95e" stop-opacity="0"/></linearGradient></defs>
+                <rect x="16" y="26" width="149.8" height="144" fill="rgba(216,185,94,.06)"/>
+                <rect x="165.8" y="26" width="118.2" height="144" fill="rgba(110,160,120,.07)"/>
+                <line x1="165.8" y1="26" x2="165.8" y2="170" stroke="rgba(255,255,255,.15)" stroke-dasharray="2 3"/>
+                <text x="22" y="20" class="cl">RESET</text><text x="171.8" y="20" class="cl">STABILIZATION</text>
+                <line x1="16" y1="170" x2="284" y2="170" stroke="rgba(255,255,255,.12)"/>
+                <path d="M16.0,48.6 L31.8,58.3 L47.5,82.6 L63.3,92.3 L79.1,106.9 L94.8,111.7 L110.6,114.1 L126.4,121.4 L142.1,128.7 L157.9,131.1 L173.6,138.4 L189.4,138.4 L205.2,143.3 L220.9,138.4 L236.7,138.4 L252.5,138.4 L268.2,157.9 L284.0,157.9 L284.0,170 L16.0,170 Z" fill="url(#billFill2)" class="ca"/>
+                <path d="M16.0,48.6 L31.8,58.3 L47.5,82.6 L63.3,92.3 L79.1,106.9 L94.8,111.7 L110.6,114.1 L126.4,121.4 L142.1,128.7 L157.9,131.1 L173.6,138.4 L189.4,138.4 L205.2,143.3 L220.9,138.4 L236.7,138.4 L252.5,138.4 L268.2,157.9 L284.0,157.9" fill="none" stroke="#d8b95e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" class="cline-static" pathLength="1"/>
+                <circle cx="16.0" cy="48.6" r="3.5" fill="#d8b95e"/>
+                <circle cx="284.0" cy="157.9" r="3.5" fill="#d8b95e" class="cend"/>
+                <text x="23.0" y="52.6" class="cv">86.2</text>
+                <text x="280.0" y="135.9" class="cv" text-anchor="end">81.7 kg</text>
+                <text x="16" y="186" class="cx">Day 1</text><text x="284" y="186" class="cx" text-anchor="end">Day 18</text>
+              </svg></div>
+              <span class="fc__tag">Cohort 03 · Nov</span>
+              <span class="fc__stat">-4.5 kg</span>
+              <span class="fc__lab">Weight</span>
+              <span class="fc__name">Bill, 68</span>
+              <span class="fc__hint">Tap to see more</span>
+            </span>
+            <span class="fc__face fc__back">
+              <div class="ccard__chart fc__chart" aria-label="Bill's weight in the Niramaya app: 86.2 kg on day 1, 81.7 kg on day 18">
               <svg viewBox="0 0 300 200" preserveAspectRatio="none" role="img">
                 <defs><linearGradient id="billFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8b95e" stop-opacity=".28"/><stop offset="1" stop-color="#d8b95e" stop-opacity="0"/></linearGradient></defs>
                 <rect x="16" y="26" width="149.8" height="144" fill="rgba(216,185,94,.06)"/>
@@ -661,20 +807,29 @@ p { color: var(--ink-soft); }
               </svg>
               <span class="ccard__chartcap">From the Niramaya app</span>
             </div>
-            <div class="ccard__stat">-4.5 kg</div><div class="ccard__label">Weight</div><p class="ccard__sub">-8 cm waist · first 18 days</p>
-            <p class="ccard__quote">"It's surprisingly easy to follow the program. I'm extremely pleased with the results."</p>
-            <p class="ccard__name">Bill, 68</p>
-          </article>
-        </div>
-      </div>
-
-      <div class="cohort cohort--next rv">
-        <span class="cohort__dot"></span>
-        <div class="cohort__head"><h3 class="cohort__title" id="next-cohort-name">The next cohort</h3><span class="cohort__meta" id="next-cohort-meta">Now open</span></div>
-        <a href="/apply/" class="btn magnetic"><span class="js-apply-label">Apply now</span><span class="arr">&rarr;</span></a>
-      </div>
+              <span class="fc__meta"><b>-4.5 kg</b> weight · -8 cm waist · first 18 days</span>
+              <p class="fc__q">"It's surprisingly easy to follow the program. I'm extremely pleased with the results."</p>
+              <span class="fc__name">Bill, 68</span>
+            </span>
+          </span>
+        </button>
+        <a href="/apply/" class="fc fc--you rv" style="--d:490ms">
+          <span class="fc__in"><span class="fc__face fc__front">
+            <span class="fc__tag js-next-name">The next cohort</span>
+            <span class="fc__stat fc__stat--you">Your result.</span>
+            <span class="fc__lab">Next in line</span>
+            <span class="fc__cta">Apply <span class="arr">&rarr;</span></span>
+          </span></span>
+        </a>
     </div>
-
+    <div class="wallbar" aria-hidden="true"><span class="wallbar__fill" id="wallFill"></span><span class="wallbar__k" id="wallK">1 / 8 · Swipe</span></div>
+    <div class="tline rv" id="tline">
+      <div class="tline__track"><span class="tline__fill"></span></div>
+      <div class="tline__n"><span class="tline__dot"></span><b>Cohort 01</b><i>August</i></div>
+      <div class="tline__n"><span class="tline__dot"></span><b>Cohort 02</b><i>October</i></div>
+      <div class="tline__n"><span class="tline__dot"></span><b>Cohort 03</b><i>November</i></div>
+      <div class="tline__n tline__n--next"><span class="tline__dot"></span><b id="next-cohort-name" class="js-next-name">Next cohort</b><i id="next-cohort-meta">Now open</i></div>
+    </div>
     <div class="results__footer rv"><p>Every AEVUM participant so far. Individual results vary.</p></div>
   </div>
 </section>
@@ -937,7 +1092,7 @@ p { color: var(--ink-soft); }
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); if (e.target.hasAttribute('data-count')) countUp(e.target); } });
   }, { threshold: .18, rootMargin: '0px 0px -6% 0px' });
-  $$('.rv, .split, .clip, .div-gold, .why__item, #chart, .pc, .ccard__chart, [data-count]').forEach(function (el) { io.observe(el); });
+  $$('.rv, .split, .clip, .div-gold, .why__item, #chart, .pc, .ccard__chart, .tline, [data-count]').forEach(function (el) { io.observe(el); });
 
   /* ── Count-up numbers ── */
   function countUp(el) {
@@ -984,13 +1139,13 @@ p { color: var(--ink-soft); }
     var cur = $('#cursor'), dot = $('#cursorDot'), mx = -100, my = -100, cxp = -100, cyp = -100;
     window.addEventListener('pointermove', function (e) { mx = e.clientX; my = e.clientY; dot.style.transform = 'translate(' + mx + 'px,' + my + 'px)'; });
     (function loop() { cxp += (mx - cxp) * .18; cyp += (my - cyp) * .18; cur.style.transform = 'translate(' + cxp + 'px,' + cyp + 'px)'; requestAnimationFrame(loop); })();
-    $$('a, button, summary, .ba, .ccard').forEach(function (el) { el.addEventListener('pointerenter', function () { cur.classList.add('hover'); }); el.addEventListener('pointerleave', function () { cur.classList.remove('hover'); }); });
+    $$('a, button, summary, .ba, .fc').forEach(function (el) { el.addEventListener('pointerenter', function () { cur.classList.add('hover'); }); el.addEventListener('pointerleave', function () { cur.classList.remove('hover'); }); });
     $$('.magnetic').forEach(function (b) {
       b.addEventListener('pointermove', function (e) { var r = b.getBoundingClientRect(); b.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * .25) + 'px,' + ((e.clientY - r.top - r.height / 2) * .35) + 'px)'; });
       b.addEventListener('pointerleave', function () { b.style.transition = 'transform .6s cubic-bezier(.16,1,.3,1)'; b.style.transform = ''; setTimeout(function () { b.style.transition = ''; }, 600); });
     });
     /* 3D tilt + glare on cohort cards */
-    $$('.ccard').forEach(function (c) {
+    $$('.ccard, .fc--you').forEach(function (c) {
       c.addEventListener('pointermove', function (e) { var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
         c.style.transform = 'perspective(900px) rotateY(' + ((x - .5) * 8) + 'deg) rotateX(' + ((.5 - y) * 8) + 'deg) translateZ(0)'; c.style.setProperty('--gx', x * 100 + '%'); c.style.setProperty('--gy', y * 100 + '%'); });
       c.addEventListener('pointerleave', function () { c.style.transform = ''; });
@@ -1018,10 +1173,28 @@ p { color: var(--ink-soft); }
       ba.style.setProperty('--p', (50 + Math.sin(p * Math.PI * 2) * 30) + '%'); requestAnimationFrame(f); }
     setTimeout(function () { requestAnimationFrame(f); }, 500); }); }, { threshold: .6 }).observe(ba);
 
+
+  /* ── Results wall: tap to flip, gentle auto-flip while in view ── */
+  var wall = $('#wall'), fcs = $$('button.fc', wall), autoIdx = -1, autoTimer = null, userTouched = false;
+  fcs.forEach(function (c) { c.addEventListener('click', function () { userTouched = true; stopAuto(); var on = c._hover ? true : !c.classList.contains('flip'); fcs.forEach(function (o) { if (o !== c) { o.classList.remove('flip'); o.setAttribute('aria-pressed', 'false'); } }); c.classList.toggle('flip', on); c.setAttribute('aria-pressed', on ? 'true' : 'false'); }); });
+  function step() { if (userTouched) return; if (autoIdx >= 0) fcs[autoIdx].classList.remove('flip'); autoIdx = (autoIdx + 1) % fcs.length; var c = fcs[autoIdx]; c.classList.add('flip');
+    if (window.innerWidth <= 900) { var r = c.getBoundingClientRect(), wr = wall.getBoundingClientRect(); if (r.left < wr.left || r.right > wr.right) wall.scrollTo({ left: c.offsetLeft - (wall.clientWidth - c.offsetWidth) / 2, behavior: 'smooth' }); } }
+  function startAuto() { if (reduce || userTouched || autoTimer) return; autoTimer = setInterval(step, 3600); setTimeout(step, 900); }
+  function stopAuto() { clearInterval(autoTimer); autoTimer = null; }
+  wall.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') stopAuto(); });
+  wall.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && !userTouched) { if (autoIdx >= 0) fcs[autoIdx].classList.remove('flip'); startAuto(); } });
+  if (fine) fcs.forEach(function (c) { c.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'mouse') return; c._hover = true; fcs.forEach(function (o) { if (o !== c) o.classList.remove('flip'); }); c.classList.add('flip'); }); c.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'mouse') return; c._hover = false; c.classList.remove('flip'); }); });
+  new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) startAuto(); else stopAuto(); }); }, { threshold: .35 }).observe(wall);
+
+
+  /* mobile: swipe progress under the wall */
+  var wallFill = $('#wallFill'), wallK = $('#wallK'), allCards = $$('.fc', wall);
+  wall.addEventListener('scroll', function () { var max = wall.scrollWidth - wall.clientWidth; var p = max > 0 ? wall.scrollLeft / max : 0;
+    var idx = Math.round(p * (allCards.length - 1)) + 1; wallFill.style.transform = 'scaleX(' + Math.max(.125, idx / allCards.length) + ')'; wallK.textContent = idx + ' / ' + allCards.length + (idx === 1 ? ' · Swipe' : ''); }, { passive: true });
+
   /* ── Scroll engine: one rAF for every scroll-driven effect ── */
   var nav = $('#nav'), sticky = $('#sticky'), bar = $('#progressBar'), heroBg = $('#heroBg'), heroInner = $('#heroInner');
   var question = $('#question'), futures = $('#futures'), futA = $('#futA'), futB = $('#futB'), futCap = $('#futCap');
-  var tl = $('#timeline'), tlFill = $('#tlFill'), cohorts = $$('.cohort', tl);
   var stops = $$('.stop'), railFill = $('#railFill'), railSteps = $$('.rail__step'), stopsWrap = $('#stops');
   var para = $$('[data-parallax]'), floats = $$('[data-float]');
   var lastY = 0, ticking = false;
@@ -1048,16 +1221,16 @@ p { color: var(--ink-soft); }
 
     /* futures: the two paths separate */
     var fr = futures.getBoundingClientRect(), fp = clamp(-fr.top / (fr.height - vh), 0, 1), ease = 1 - Math.pow(1 - fp, 3);
-    var gap = window.innerWidth < 700 ? 6 : 22;
-    futA.style.transform = 'translateX(' + (25 - ease * 25 - ease * gap / 2) + '%) rotate(' + (-(1 - ease) * 3) + 'deg) scale(' + (.86 + ease * .14) + ')';
-    futB.style.transform = 'translateX(' + (-25 + ease * 25 + ease * gap / 2) + '%) rotate(' + ((1 - ease) * 3) + 'deg) scale(' + (.86 + ease * .14) + ')';
+    if (window.innerWidth <= 720) {
+      futA.style.transform = 'translateY(' + (25 - ease * 25 - ease * 3) + '%) rotate(' + (-(1 - ease) * 2) + 'deg) scale(' + (.9 + ease * .1) + ')';
+      futB.style.transform = 'translateY(' + (-25 + ease * 25 + ease * 3) + '%) rotate(' + ((1 - ease) * 2) + 'deg) scale(' + (.9 + ease * .1) + ')';
+    } else {
+      futA.style.transform = 'translateX(' + (25 - ease * 25 - ease * 11) + '%) rotate(' + (-(1 - ease) * 3) + 'deg) scale(' + (.86 + ease * .14) + ')';
+      futB.style.transform = 'translateX(' + (-25 + ease * 25 + ease * 11) + '%) rotate(' + ((1 - ease) * 3) + 'deg) scale(' + (.86 + ease * .14) + ')';
+    }
     futA.style.zIndex = 2; futB.style.zIndex = 1;
     futCap.style.opacity = clamp((fp - .45) * 3, 0, 1); futCap.style.transform = 'translateY(' + ((1 - clamp((fp - .45) * 3, 0, 1)) * 20) + 'px)';
 
-    /* timeline fill + dots */
-    var tr = tl.getBoundingClientRect(), tp = clamp((vh * .6 - tr.top) / tr.height, 0, 1);
-    tlFill.style.transform = 'scaleY(' + tp + ')';
-    cohorts.forEach(function (c) { c.classList.toggle('lit', c.getBoundingClientRect().top < vh * .6); });
 
     /* journey rail */
     var sw = stopsWrap.getBoundingClientRect(), jp = clamp((vh * .35 - sw.top) / (sw.height - vh * .35), 0, 1);
@@ -1120,8 +1293,8 @@ applyInvite();
     var hero = document.getElementById('hero-cohort');
     hero.textContent = [c.name, c.start_date && c.end_date ? day(c.start_date) + ' to ' + day(c.end_date) : '', c.full ? 'Waitlist open' : (c.seats_left != null ? left : '')].filter(Boolean).join(' · ');
     hero.hidden = false;
-    document.getElementById('next-cohort-name').textContent = c.name;
-    document.getElementById('next-cohort-meta').textContent = [c.start_date ? 'Starts ' + day(c.start_date) : '', c.full ? 'Waitlist open' : 'Now open', c.seats_left != null && !c.full ? left : ''].filter(Boolean).join(' · ');
+    document.querySelectorAll('.js-next-name').forEach(function (el) { el.textContent = c.name; });
+    document.getElementById('next-cohort-meta').textContent = c.full ? 'Waitlist open' : (c.start_date ? 'Starts ' + day(c.start_date) : 'Now open');
     document.querySelectorAll('.js-apply-label').forEach(function(el) { el.textContent = c.full ? 'Join the waitlist' : 'Apply for ' + c.name; });
   } catch (e) { /* keep the static fallback text */ }
   finally { applyInvite(); }
