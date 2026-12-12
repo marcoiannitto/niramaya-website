@@ -375,6 +375,8 @@ p { color: var(--ink-soft); }
 .cohort__cta { margin-top: 4px; }
 .is-placeholder { outline: 1px dashed #c0392b; outline-offset: 6px; position: relative; margin-top: 30px !important; }
 .is-placeholder::before { content: "PLACEHOLDER QUOTE"; position: absolute; top: -22px; left: 0; font: 600 10px/1 sans-serif; letter-spacing: .1em; color: #c0392b; font-style: normal; }
+.price__public { font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-top: 10px; }
+.price__invite-note { max-width: 440px; margin: 0 auto; }
 </style>
 </head>
 <body>
@@ -763,11 +765,12 @@ p { color: var(--ink-soft); }
   <div class="w" style="max-width:640px;">
     <div class="rv rv-d1">
       <div class="price__amount" id="price-amount">S$2,480</div>
+      <p class="price__public" id="price-public" hidden></p>
     </div>
     <p class="price__desc rv rv-d1">Meals. Coaching. Science. 31 days. Nothing left for you to arrange.</p>
 
     <ul class="incl rv rv-d1">
-      <li>Meals during Reset</li><li>A-17, E-08, V-01</li><li>Scale</li><li>Daily coach check-ins</li><li>The app, for life</li>
+      <li>Meals during Reset</li><li>A-17, E-08, V-01</li><li>Scale</li><li>Daily coach check-ins</li><li>The Niramaya app</li>
     </ul>
 
     <div style="max-width:500px; margin:0 auto;">
@@ -853,7 +856,7 @@ onScroll();
 
 /* === Private invitation (?invite=CODE). Keep INVITES in sync with apply/index.html === */
 var INVITES = {
-  FOUNDER26: { price: 1980, deposit: 500, places: 6, until: '2026-12-23T23:59:59+08:00', untilLabel: '23 December', open: true }
+  FOUNDER26: { price: 1980, deposit: 500, places: 6, until: '2026-12-23T23:59:59+08:00', untilLabel: '23 December', cohortLabel: 'January Reset', open: true }
 };
 var inviteCode = (new URLSearchParams(location.search).get('invite') || '').trim().toUpperCase();
 var invite = INVITES[inviteCode];
@@ -862,11 +865,14 @@ function applyInvite() {
   if (!inviteCode) return;
   var bar = document.getElementById('invite-bar');
   if (!inviteOk) { bar.textContent = 'This invitation has closed'; bar.hidden = false; return; }
-  bar.textContent = 'Private invitation · Founding rate S$' + invite.price.toLocaleString('en-SG') + ' until ' + invite.untilLabel;
+  bar.textContent = 'A private invitation · Founding rate for the ' + invite.cohortLabel;
   bar.hidden = false;
+  var pub = window.AEVUM_PUBLIC_PRICE || 2480;
   document.getElementById('price-amount').textContent = 'S$' + invite.price.toLocaleString('en-SG');
-  document.getElementById('price-label').textContent = 'Founding rate, by invitation. Until ' + invite.untilLabel + '.';
-  document.getElementById('aevum-price-seats').textContent = 'Limited to ' + invite.places + ' places · S$' + invite.deposit + ' deposit reserves yours';
+  var pp = document.getElementById('price-public'); pp.textContent = 'Public rate S$' + pub.toLocaleString('en-SG'); pp.hidden = false;
+  var ey = document.getElementById('price-ey'); if (ey) ey.textContent = 'A private invitation';
+  var lab = document.getElementById('price-label'); lab.textContent = 'Reserved for the people I invited personally, for the ' + invite.cohortLabel + ' only.'; lab.classList.add('price__invite-note');
+  document.getElementById('aevum-price-seats').textContent = 'Until ' + invite.untilLabel + ' · ' + invite.places + ' places · S$' + invite.deposit + ' deposit reserves yours';
   document.querySelectorAll('a[href^="/apply/"]').forEach(function(a) {
     var u = new URL(a.getAttribute('href'), location.origin);
     u.searchParams.set('invite', inviteCode);
@@ -887,7 +893,7 @@ applyInvite();
     var data = await res.json();
     var c = data.cohort;
     if (!c) { seatsEl.textContent = 'Next cohort opening soon'; return; }
-    if (c.price != null) document.getElementById('price-amount').textContent = money(c.price);
+    if (c.price != null) { window.AEVUM_PUBLIC_PRICE = Number(c.price); document.getElementById('price-amount').textContent = money(c.price); }
     document.getElementById('price-label').textContent = c.name + (c.start_date ? '. Starts ' + day(c.start_date) + '.' : '.');
     var left = c.full ? 'Full. Apply for the waitlist' : (c.seats_left != null ? c.seats_left + (c.seats_left === 1 ? ' place left' : ' places left') : 'Limited places');
     seatsEl.textContent = left + (c.apply_by && !c.full ? ' · Apply by ' + day(c.apply_by) : '');
