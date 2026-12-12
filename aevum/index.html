@@ -404,6 +404,50 @@ p { color: var(--ink-soft); }
 .feat b { display: block; font-family: var(--font-heading); font-weight: 400; color: #fff; font-size: 1.12rem; }
 .feat span { display: block; font-size: .92rem; color: var(--muted); margin-top: 4px; line-height: 1.5; }
 @media (min-width: 900px) { .feat::after { content: ""; position: absolute; top: 50%; width: 40px; height: 1px; background: linear-gradient(90deg, var(--gold), transparent); } .appx__col--l .feat { text-align: right; } .appx__col--l .feat::after { right: -41px; transform: scaleX(-1); } .appx__col--r .feat::after { left: -41px; } }
+
+/* AEVUM Protocol */
+.protocol { position: relative; z-index: 2; margin-top: clamp(70px, 10vw, 110px); }
+.proto { position: relative; border-radius: 24px; border: 1px solid rgba(216,185,94,.25); padding: clamp(30px, 5vw, 56px) clamp(20px, 4vw, 48px); overflow: hidden; isolation: isolate;
+  background: linear-gradient(170deg, rgba(28,26,22,.95), rgba(14,13,12,.95)); }
+.proto::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .5;
+  background-image: linear-gradient(rgba(216,185,94,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(216,185,94,.07) 1px, transparent 1px); background-size: 32px 32px;
+  -webkit-mask: radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 80%); mask: radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 80%); }
+.proto::after { content: ""; position: absolute; left: 0; right: 0; height: 120px; top: -120px; z-index: -1; background: linear-gradient(180deg, transparent, rgba(216,185,94,.12), transparent); animation: scan 6s linear infinite; }
+@keyframes scan { to { top: 110%; } }
+.proto__head { max-width: 640px; }
+.proto__title { font-size: clamp(1.8rem, 4.6vw, 3rem); color: #fff; }
+.proto__lead { font-size: 1.04rem; margin-top: 14px; line-height: 1.7; }
+.proto__grid { display: grid; gap: 14px; margin-top: 40px; }
+@media (min-width: 860px) { .proto__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.pc { position: relative; border: 1px solid rgba(216,185,94,.2); border-radius: 18px; padding: 24px 22px; background: rgba(15,14,13,.6); backdrop-filter: blur(6px); }
+.pc__id { font-family: var(--font-heading); font-size: 2.4rem; line-height: 1; color: var(--gold-light); text-shadow: 0 0 24px rgba(216,185,94,.35); }
+.pc__kind { font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-top: 8px; }
+.pc__job { font-family: var(--font-heading); color: #fff; font-size: 1.1rem; margin-top: 16px; }
+.pc ul { list-style: none; margin-top: 14px; display: grid; gap: 10px; }
+.pc li { font-size: .9rem; line-height: 1.5; color: var(--ink-soft); padding-left: 16px; position: relative; }
+.pc li::before { content: ""; position: absolute; left: 0; top: .6em; width: 6px; height: 1px; background: var(--gold-light); }
+.pc li b { color: #fff; font-weight: 500; }
+.pc__line { position: absolute; left: 22px; right: 22px; top: 0; height: 1px; transform-origin: left; transform: scaleX(0); background: linear-gradient(90deg, var(--gold-light), transparent); transition: transform 1.4s var(--ease-out) .3s; }
+.pc.in .pc__line { transform: none; }
+/* daily rhythm */
+.rhythm { margin-top: 40px; }
+.rhythm__k { font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 18px; }
+.rhythm__track { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.rhythm__track::before { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 1px; background: rgba(216,185,94,.2); }
+.rhythm__fill { position: absolute; left: 0; right: 0; top: 7px; height: 1px; transform-origin: left; transform: scaleX(0); background: var(--gold-light); box-shadow: 0 0 10px rgba(216,185,94,.7); transition: transform 2s var(--ease-out); }
+.rhythm.in .rhythm__fill { transform: none; }
+.rt { position: relative; padding-top: 26px; }
+.rt::before { content: ""; position: absolute; top: 1px; left: 0; width: 13px; height: 13px; border-radius: 50%; background: var(--ink); border: 1px solid var(--gold-light); transition: background .5s; }
+.rhythm.in .rt::before { background: var(--gold); box-shadow: 0 0 12px rgba(216,185,94,.7); }
+.rhythm.in .rt:nth-child(3)::before { transition-delay: .7s; } .rhythm.in .rt:nth-child(4)::before { transition-delay: 1.4s; }
+.rt b { display: block; font-family: var(--font-heading); font-weight: 400; color: #fff; font-size: 1rem; }
+.rt span { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.rt i { font-style: normal; font-size: .72rem; letter-spacing: .08em; color: var(--ink-2); background: var(--gold-light); padding: 3px 9px; border-radius: 100px; }
+.rt i.e { background: rgba(216,185,94,.25); color: #fff; } .rt i.v { background: transparent; border: 1px solid var(--gold-light); color: var(--gold-light); }
+.proto__foot { display: grid; gap: 12px; margin-top: 34px; padding-top: 26px; border-top: 1px solid rgba(255,255,255,.08); }
+@media (min-width: 760px) { .proto__foot { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.proto__foot p { font-size: .9rem; line-height: 1.55; }
+.proto__foot b { display: block; color: #fff; font-family: var(--font-heading); font-weight: 400; font-size: 1rem; margin-bottom: 2px; }
 </style>
 </head>
 <body class="loading">
@@ -640,19 +684,10 @@ p { color: var(--ink-soft); }
           <h3 class="stop__title split">Your body switches.</h3>
           <div class="stop__body">
             <p class="rv">Chef-made meals arrive at your door every day, from whole, natural ingredients, portioned to your body. You choose them in the app. You don't cook, count or guess.</p>
-            <p class="rv">Alongside every meal, your kit. Three formulas, each with one job, timed to the Reset.</p>
-            <div class="kit-cards rv">
-              <div class="kc"><b>A-17</b><i>Essential amino acids</i><span>Protects your muscle.</span></div>
-              <div class="kc"><b>E-08</b><i>Electrolytes</i><span>Keeps your energy steady.</span></div>
-              <div class="kc"><b>V-01</b><i>Vitamins and minerals</i><span>Covers what your body needs.</span></div>
-            </div>
-            <p class="rv">Real food and the right formulas, in balance. That is what makes the Reset feel easy. Your coach checks in with you every day.</p>
+            <p class="rv">Alongside every meal, the AEVUM Protocol: three formulas, dosed and timed to work with your food. Real food and the right formulas, in balance. That is what makes the Reset feel easy.</p>
+            <p class="rv">Your coach checks in with you every day.</p>
             <p class="em rv">The first 48 hours are the hardest. After that, most people say they feel better than before.</p>
-            <details class="kit rv"><summary>What's in your kit</summary>
-              <p><em>A-17.</em> L-Leucine, L-Isoleucine, L-Valine, L-Lysine HCl, L-Threonine, L-Phenylalanine, L-Histidine, L-Tryptophan, L-Methionine, Partially Hydrolyzed Guar Gum. Other: Malic Acid, Citric Acid, Natural and Artificial Flavors, Sucralose, Acesulfame Potassium, Silica, Blue Spirulina (colour).</p>
-              <p><em>E-08.</em> Potassium Citrate, Magnesium Citrate, Sodium Bicarbonate, Calcium Citrate. Other: Citric Acid, Lemon Powder, Sucralose.</p>
-              <p><em>V-01.</em> Vitamin A, C, D3, E, K, B1, B2, B3, B5, B6, B12, Folate, Biotin, Calcium, Phosphorus, Iodine, Magnesium, Zinc, Selenium, Copper, Manganese, Chromium, Molybdenum, Chloride, Potassium, Lutein, Lycopene.</p>
-            </details>
+
           </div>
         </div>
         <div class="stop__media">
@@ -661,6 +696,63 @@ p { color: var(--ink-soft); }
             <div class="plate plate--2" data-float="0.06"><img src="../Images/landing/food-salad.jpg" alt="Grilled chicken salad" loading="lazy"><span>Lean and bright</span></div>
             <div class="plate plate--3" data-float="-0.04"><img src="../Images/landing/food-omelette.jpg" alt="Egg white omelette" loading="lazy"><span>Simple and satisfying</span></div>
           </div>
+        </div>
+      </div>
+    
+      <div class="w protocol">
+        <div class="proto">
+          <div class="proto__head">
+            <span class="ey rv">The AEVUM Protocol</span>
+            <h3 class="proto__title split">Every gram is a decision.</h3>
+            <p class="proto__lead rv">The Reset is a protocol, not a diet. Food, formulas and timing are designed as one system, built on a method refined over two decades. Nothing in it is there by chance.</p>
+          </div>
+          <div class="proto__grid">
+            <div class="pc rv"><span class="pc__line"></span>
+              <div class="pc__id">A-17</div><div class="pc__kind">Amino acid protocol</div>
+              <div class="pc__job">Protects your muscle.</div>
+              <ul>
+                <li><b>3 g of leucine per serving</b>, the level research links to muscle protein synthesis.</li>
+                <li>Taken <b>with every meal</b>, so your food completes the full amino acid profile.</li>
+                <li>With a gentle fibre, <b>dosed for comfort</b>.</li>
+              </ul>
+            </div>
+            <div class="pc rv rv-d1"><span class="pc__line"></span>
+              <div class="pc__id">E-08</div><div class="pc__kind">Electrolyte protocol</div>
+              <div class="pc__job">Keeps your energy steady.</div>
+              <ul>
+                <li><b>Potassium, magnesium, sodium, calcium</b>, the minerals a lighter diet runs short on.</li>
+                <li><b>Citrate forms</b>, chosen for absorption. Cheaper oxides and chlorides rejected.</li>
+                <li>Magnesium dosed <b>together with V-01</b>, to stay within Singapore's limit.</li>
+              </ul>
+            </div>
+            <div class="pc rv rv-d2"><span class="pc__line"></span>
+              <div class="pc__id">V-01</div><div class="pc__kind">Micronutrient cover</div>
+              <div class="pc__job">Covers what your body needs.</div>
+              <ul>
+                <li><b>The full spectrum</b> of vitamins and minerals, while portions are lighter.</li>
+                <li><b>Iron-free</b>, suited to the Reset.</li>
+                <li>Balanced <b>against E-08</b>, so nothing is doubled up.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="rhythm rv">
+            <div class="rhythm__k">Your daily rhythm</div>
+            <div class="rhythm__track"><span class="rhythm__fill"></span>
+              <div class="rt"><b>Morning</b><span><i>A-17</i><i class="e">E-08</i><i class="v">V-01</i></span></div>
+              <div class="rt"><b>Midday</b><span><i>A-17</i></span></div>
+              <div class="rt"><b>Evening</b><span><i>A-17</i><i class="e">E-08</i></span></div>
+            </div>
+          </div>
+          <div class="proto__foot">
+            <p class="rv"><b>Sized to you</b>Portions and protein are set to your body weight.</p>
+            <p class="rv rv-d1"><b>Screened first</b>We check your medications before you start.</p>
+            <p class="rv rv-d2"><b>Only in the Reset</b>The protocol runs alongside the Reset, then stops.</p>
+          </div>
+          <details class="kit rv" style="margin-top:26px"><summary>What's in your kit</summary>
+              <p><em>A-17.</em> L-Leucine, L-Isoleucine, L-Valine, L-Lysine HCl, L-Threonine, L-Phenylalanine, L-Histidine, L-Tryptophan, L-Methionine, Partially Hydrolyzed Guar Gum. Other: Malic Acid, Citric Acid, Natural and Artificial Flavors, Sucralose, Acesulfame Potassium, Silica, Blue Spirulina (colour).</p>
+              <p><em>E-08.</em> Potassium Citrate, Magnesium Citrate, Sodium Bicarbonate, Calcium Citrate. Other: Citric Acid, Lemon Powder, Sucralose.</p>
+              <p><em>V-01.</em> Vitamin A, C, D3, E, K, B1, B2, B3, B5, B6, B12, Folate, Biotin, Calcium, Phosphorus, Iodine, Magnesium, Zinc, Selenium, Copper, Manganese, Chromium, Molybdenum, Chloride, Potassium, Lutein, Lycopene.</p>
+            </details>
         </div>
       </div>
     </article>
@@ -853,7 +945,7 @@ p { color: var(--ink-soft); }
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); if (e.target.hasAttribute('data-count')) countUp(e.target); } });
   }, { threshold: .18, rootMargin: '0px 0px -6% 0px' });
-  $$('.rv, .split, .clip, .div-gold, .why__item, #chart, [data-count]').forEach(function (el) { io.observe(el); });
+  $$('.rv, .split, .clip, .div-gold, .why__item, #chart, .pc, .rhythm, [data-count]').forEach(function (el) { io.observe(el); });
 
   /* ── Count-up numbers ── */
   function countUp(el) {
