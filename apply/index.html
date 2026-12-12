@@ -202,7 +202,7 @@ const successEl = document.getElementById('aevum-success');
 
 // Private invitation (?invite=CODE or typed). Keep INVITES in sync with aevum/index.html
 const INVITES = {
-  FOUNDER26: { price: 1980, deposit: 500, places: 6, until: '2026-12-23T23:59:59+08:00', untilLabel: '23 December', open: true }
+  FOUNDER26: { price: 1980, deposit: 500, places: 6, until: '2026-12-23T23:59:59+08:00', untilLabel: '23 December', cohortLabel: 'January Reset', open: true }
 };
 const inviteInput = document.getElementById('aevum-invite');
 inviteInput.value = (new URLSearchParams(location.search).get('invite') || '').trim().toUpperCase();
@@ -217,9 +217,9 @@ function applyInvite() {
   const ids = ['aevum-pricing-label', 'aevum-pricing-amount', 'aevum-pricing-note', 'aevum-footer'];
   const inv = activeInvite();
   if (!inv) { ids.forEach((id) => { document.getElementById(id).textContent = pricingDefault[id]; }); return; }
-  document.getElementById('aevum-pricing-label').textContent = 'Founding rate, by invitation';
+  document.getElementById('aevum-pricing-label').textContent = 'A private invitation';
   document.getElementById('aevum-pricing-amount').textContent = 'S$' + inv.price.toLocaleString('en-SG');
-  document.getElementById('aevum-pricing-note').textContent = 'Until ' + inv.untilLabel + '. Limited to ' + inv.places + ' places. A S$' + inv.deposit + ' deposit reserves yours.';
+  document.getElementById('aevum-pricing-note').textContent = 'Public rate ' + (pricingDefault['aevum-pricing-amount'] || 'S$2,480') + '. Reserved for the people invited personally, for the ' + inv.cohortLabel + ' only. Until ' + inv.untilLabel + ', limited to ' + inv.places + ' places. A S$' + inv.deposit + ' deposit reserves yours.';
   document.getElementById('aevum-footer').textContent = 'No payment on this form. We will send the deposit details on WhatsApp.';
 }
 inviteInput.addEventListener('input', applyInvite);
