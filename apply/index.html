@@ -6,429 +6,92 @@
 <title>Apply for AEVUM | Niramaya</title>
 <meta name="description" content="Apply for a place in the AEVUM program. Limited seats per cohort.">
 <meta property="og:title" content="Apply for AEVUM | Niramaya">
-<meta property="og:description" content="A 31-day metabolic reset. Personally guided. Limited seats per cohort.">
+<meta property="og:description" content="A guided metabolic reset. Chef-made meals, daily coaching and a nutrition team after. Limited places per cohort.">
+<meta property="og:image" content="https://niramaya.sg/Images/landing/og-aevum-v4.jpg">
+<meta name="theme-color" content="#0f0e0d">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cinzel+Decorative:wght@400;700&display=swap" rel="stylesheet">
 <style>
-  /* ── EDITABLE CONSTANTS ── */
-  :root {
-    --seats-total: 20;
-    /* Update this number as spots fill: */
-    --seats-remaining: 20;
-
-    /* Brand tokens (from brand-guide.md) */
-    --ink:        #1A1A1A;
-    --ink-2:      #111010;
-    --ink-soft:   #4a463f;
-    --gold:       #B08D2E;
-    --gold-deep:  #8f6f1f;
-    --gold-light: #d8b95e;
-    --paper:      #FBFAF7;
-    --card:       #ffffff;
-    --line:       #EBE5D8;
-    --line-soft:  #F2EDE2;
-    --muted:      #938c7d;
-    --muted-dk:   #9a9385;
-  }
-
-  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-  html {
-    font-size: 16px;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
-
-  body {
-    background: var(--ink-2);
-    color: var(--paper);
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    line-height: 1.6;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 40px 16px;
-    position: relative;
-    overflow-x: hidden;
-  }
-
-  /* Subtle grain texture */
-  body::before {
-    content: '';
-    position: fixed;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  .aevum-apply {
-    position: relative;
-    z-index: 1;
-    width: 100%;
-    max-width: 520px;
-  }
-
-  /* ── HEADER ── */
-  .aevum-apply__header {
-    text-align: center;
-    margin-bottom: 48px;
-  }
-
-  .aevum-apply__brand {
-    font-family: 'Cinzel Decorative', serif;
-    font-size: 0.75rem;
-    letter-spacing: 0.35em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 32px;
-  }
-
-  .aevum-apply__title {
-    font-family: 'Cinzel', serif;
-    font-weight: 400;
-    font-size: clamp(1.5rem, 5vw, 2rem);
-    color: var(--paper);
-    line-height: 1.3;
-    margin-bottom: 16px;
-  }
-
-  .aevum-apply__subtitle {
-    font-size: 0.95rem;
-    color: var(--muted-dk);
-    max-width: 360px;
-    margin: 0 auto 28px;
-    line-height: 1.5;
-  }
-
-  /* ── COHORT BADGE ── */
-  .aevum-apply__badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 20px;
-    border: 1px solid rgba(176, 141, 46, 0.25);
-    border-radius: 100px;
-    font-size: 0.8rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--gold-light);
-    background: rgba(176, 141, 46, 0.06);
-  }
-
-  .aevum-apply__badge-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--gold);
-    animation: pulse-dot 2s ease-in-out infinite;
-  }
-
-  @keyframes pulse-dot {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.4; }
-  }
-
-  /* ── FORM CARD ── */
-  .aevum-apply__card {
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    border-radius: 16px;
-    padding: 40px 32px;
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-  }
-
-  /* ── FORM FIELDS ── */
-  .aevum-apply__field {
-    margin-bottom: 24px;
-  }
-
-  .aevum-apply__label {
-    display: block;
-    font-size: 0.78rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--muted-dk);
-    margin-bottom: 8px;
-  }
-
-  .aevum-apply__label span {
-    color: var(--gold);
-    margin-left: 2px;
-  }
-
-  .aevum-apply__input,
-  .aevum-apply__select,
-  .aevum-apply__textarea {
-    width: 100%;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 8px;
-    padding: 14px 16px;
-    font-size: 1rem;
-    color: var(--paper);
-    font-family: inherit;
-    transition: border-color 0.2s ease;
-    outline: none;
-    -webkit-appearance: none;
-    appearance: none;
-  }
-
-  .aevum-apply__input:focus,
-  .aevum-apply__select:focus,
-  .aevum-apply__textarea:focus {
-    border-color: var(--gold);
-  }
-
-  .aevum-apply__input::placeholder,
-  .aevum-apply__textarea::placeholder {
-    color: rgba(251, 250, 247, 0.2);
-  }
-
-  /* Select arrow */
-  .aevum-apply__select-wrap {
-    position: relative;
-  }
-
-  .aevum-apply__select-wrap::after {
-    content: '';
-    position: absolute;
-    right: 16px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 0;
-    height: 0;
-    border-left: 5px solid transparent;
-    border-right: 5px solid transparent;
-    border-top: 5px solid var(--muted-dk);
-    pointer-events: none;
-  }
-
-  .aevum-apply__select {
-    cursor: pointer;
-    padding-right: 40px;
-  }
-
-  .aevum-apply__select option {
-    background: var(--ink-2);
-    color: var(--paper);
-  }
-
-  .aevum-apply__textarea {
-    resize: vertical;
-    min-height: 80px;
-    max-height: 160px;
-    line-height: 1.5;
-  }
-
-  /* Phone field with prefix */
-  .aevum-apply__phone-wrap {
-    position: relative;
-    display: flex;
-    align-items: center;
-  }
-
-  .aevum-apply__phone-prefix {
-    position: absolute;
-    left: 16px;
-    color: var(--muted-dk);
-    font-size: 1rem;
-    pointer-events: none;
-    z-index: 1;
-  }
-
-  .aevum-apply__phone-wrap .aevum-apply__input {
-    padding-left: 52px;
-  }
-
-  /* ── SUBMIT BUTTON ── */
-  .aevum-apply__submit {
-    width: 100%;
-    margin-top: 32px;
-    padding: 16px 32px;
-    background: var(--gold);
-    color: var(--ink-2);
-    border: none;
-    border-radius: 8px;
-    font-family: 'Cinzel', serif;
-    font-size: 0.9rem;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: background 0.2s ease, transform 0.1s ease;
-  }
-
-  .aevum-apply__submit:hover {
-    background: var(--gold-light);
-  }
-
-  .aevum-apply__submit:active {
-    transform: scale(0.98);
-    background: var(--gold-deep);
-  }
-
-  .aevum-apply__submit:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-    transform: none;
-  }
-
-  /* ── STATES ── */
-  .aevum-apply__status {
-    text-align: center;
-    margin-top: 16px;
-    font-size: 0.85rem;
-    min-height: 20px;
-  }
-
-  .aevum-apply__status--error {
-    color: #e07c5a;
-  }
-
-  .aevum-apply__status--success {
-    color: var(--gold-light);
-  }
-
-  /* Success state replaces form */
-  .aevum-apply__success {
-    display: none;
-    text-align: center;
-    padding: 48px 24px;
-  }
-
-  .aevum-apply__success-icon {
-    width: 56px;
-    height: 56px;
-    border: 2px solid var(--gold);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto 24px;
-    color: var(--gold);
-  }
-
-  .aevum-apply__success h3 {
-    font-family: 'Cinzel', serif;
-    font-weight: 400;
-    font-size: 1.25rem;
-    margin-bottom: 12px;
-    color: var(--paper);
-  }
-
-  .aevum-apply__success p {
-    color: var(--muted-dk);
-    font-size: 0.9rem;
-    line-height: 1.6;
-  }
-
-  /* ── PRICING ── */
-  .aevum-apply__pricing {
-    text-align: center;
-    margin-bottom: 40px;
-    padding: 32px 24px;
-    border: 1px solid rgba(176, 141, 46, 0.15);
-    border-radius: 16px;
-    background: rgba(176, 141, 46, 0.03);
-  }
-
-  .aevum-apply__pricing-label {
-    font-size: 0.72rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 16px;
-  }
-
-  .aevum-apply__pricing-amount {
-    font-family: 'Cinzel', serif;
-    font-size: clamp(2rem, 6vw, 2.5rem);
-    font-weight: 400;
-    color: var(--paper);
-    line-height: 1;
-    margin-bottom: 8px;
-  }
-
-  .aevum-apply__pricing-note {
-    font-size: 0.82rem;
-    color: var(--muted-dk);
-    line-height: 1.5;
-    margin-bottom: 20px;
-  }
-
-  .aevum-apply__pricing-original {
-    font-family: 'Cinzel', serif;
-    font-size: 1.1rem;
-    color: var(--muted);
-    text-decoration: line-through;
-    margin-bottom: 6px;
-    display: none;
-  }
-
-  /* ── PAST COHORTS ── */
-  .aevum-apply__editions {
-    display: none;
-    text-align: center;
-    margin-bottom: 40px;
-  }
-
-  .aevum-apply__editions-line {
-    width: 32px;
-    height: 1px;
-    background: var(--gold-deep);
-    margin: 0 auto 20px;
-    opacity: 0.4;
-  }
-
-  .aevum-apply__editions-list {
-    list-style: none;
-    display: flex;
-    justify-content: center;
-    gap: 28px;
-    flex-wrap: wrap;
-  }
-
-  .aevum-apply__editions-list li {
-    font-family: 'Cinzel', serif;
-    font-size: 0.7rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--muted);
-    opacity: 0.5;
-  }
-
-  /* ── FOOTER NOTE ── */
-  .aevum-apply__footer {
-    text-align: center;
-    margin-top: 32px;
-    font-size: 0.78rem;
-    color: var(--muted);
-    line-height: 1.5;
-  }
-
-  /* ── MOBILE ── */
-  @media (max-width: 480px) {
-    body { padding: 24px 16px; }
-    .aevum-apply__card { padding: 28px 20px; }
-    .aevum-apply__header { margin-bottom: 32px; }
-  }
+:root { --ink:#141311; --ink-2:#0f0e0d; --paper:#FBFAF7; --gold:#B08D2E; --gold-deep:#8f6f1f; --gold-light:#d8b95e; --muted:#9a9385; --muted-dk:#7a7468; --soft:#d3ccbe; --ease:cubic-bezier(.16,1,.3,1); }
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { font-size: 16px; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }
+body { background: var(--ink); color: #f3efe6; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 96px 16px 60px; position: relative; overflow-x: hidden; }
+body::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(60% 40% at 50% 0%, rgba(176,141,46,.22), transparent 70%), radial-gradient(40% 30% at 85% 90%, rgba(176,141,46,.08), transparent 70%); }
+.topbar { position: fixed; top: 0; left: 0; right: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; background: rgba(15,14,13,.7); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,.06); }
+.topbar a { text-decoration: none; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--gold-light); }
+.topbar .back { color: var(--muted); letter-spacing: .14em; }
+.aevum-apply { position: relative; z-index: 1; width: 100%; max-width: 520px; }
+.in { opacity: 0; transform: translateY(18px); animation: up 1s var(--ease) forwards; }
+.d1 { animation-delay: .1s; } .d2 { animation-delay: .22s; } .d3 { animation-delay: .34s; }
+@keyframes up { to { opacity: 1; transform: none; } }
+.aevum-apply__header { text-align: center; margin-bottom: 36px; }
+.aevum-apply__brand { font-family: 'Cinzel Decorative', serif; font-size: .8rem; letter-spacing: .4em; color: var(--gold-light); margin-bottom: 22px; }
+.aevum-apply__title { font-family: 'Cinzel', serif; font-weight: 400; font-size: clamp(1.8rem, 6vw, 2.4rem); color: #fff; line-height: 1.2; margin-bottom: 14px; }
+.aevum-apply__subtitle { font-size: .98rem; color: var(--soft); max-width: 400px; margin: 0 auto 24px; line-height: 1.6; }
+.aevum-apply__badge { display: inline-flex; align-items: center; gap: 9px; padding: 8px 18px; border: 1px solid rgba(216,185,94,.35); border-radius: 100px; font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-light); background: rgba(176,141,46,.07); }
+.aevum-apply__badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold-light); box-shadow: 0 0 10px var(--gold-light); animation: blink 2s ease-in-out infinite; }
+@keyframes blink { 50% { opacity: .3; } }
+/* pricing card with rotating gold edge */
+.aevum-apply__pricing { position: relative; text-align: center; margin-bottom: 26px; padding: 34px 24px 30px; border-radius: 22px; background: linear-gradient(170deg, #1c1a17, #121110); isolation: isolate; }
+.aevum-apply__pricing::before { content: ""; position: absolute; inset: -1px; border-radius: 23px; padding: 1px; background: conic-gradient(from var(--ang, 0deg), rgba(216,185,94,.06), rgba(216,185,94,.9), rgba(216,185,94,.06) 35%, rgba(216,185,94,.06) 60%, rgba(216,185,94,.7), rgba(216,185,94,.06)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; z-index: -1; animation: spin 8s linear infinite; }
+@property --ang { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@keyframes spin { to { --ang: 360deg; } }
+.aevum-apply__pricing-label { font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 14px; }
+.aevum-apply__pricing-amount { font-family: 'Cinzel', serif; font-size: clamp(2.6rem, 9vw, 3.4rem); line-height: 1; margin-bottom: 12px; background: linear-gradient(100deg, #c9a640 0%, #f1dc94 22%, #b08d2e 44%, #e9cf7c 66%, #b08d2e 100%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: sheen 7s linear infinite; }
+@keyframes sheen { to { background-position: -250% 0; } }
+.aevum-apply__pricing-note { font-size: .86rem; color: var(--soft); line-height: 1.55; max-width: 360px; margin: 0 auto; }
+.aevum-apply__pricing-original { display: none; }
+.aevum-apply__editions { display: none; text-align: center; margin-bottom: 30px; }
+.aevum-apply__editions-line { width: 32px; height: 1px; background: var(--gold-deep); margin: 0 auto 16px; opacity: .5; }
+.aevum-apply__editions-list { list-style: none; display: flex; justify-content: center; gap: 22px; flex-wrap: wrap; }
+.aevum-apply__editions-list li { font-family: 'Cinzel', serif; font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+/* form */
+.aevum-apply__card { background: rgba(255,255,255,.025); border: 1px solid rgba(216,185,94,.16); border-radius: 22px; padding: 34px 26px; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+.aevum-apply__field { margin-bottom: 20px; }
+.aevum-apply__label { display: block; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.aevum-apply__label span { color: var(--gold-light); margin-left: 2px; }
+.aevum-apply__input, .aevum-apply__select, .aevum-apply__textarea { width: 100%; background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.1); border-radius: 12px; padding: 15px 16px; font-size: 16px; color: var(--paper); font-family: inherit; outline: none; -webkit-appearance: none; appearance: none; transition: border-color .25s, box-shadow .25s, background .25s; }
+.aevum-apply__input:focus, .aevum-apply__select:focus, .aevum-apply__textarea:focus { border-color: var(--gold-light); background: rgba(216,185,94,.05); box-shadow: 0 0 0 4px rgba(216,185,94,.12); }
+.aevum-apply__input::placeholder, .aevum-apply__textarea::placeholder { color: rgba(251,250,247,.25); }
+.aevum-apply__select-wrap { position: relative; }
+.aevum-apply__select-wrap::after { content: ''; position: absolute; right: 18px; top: 50%; transform: translateY(-50%); border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 5px solid var(--gold-light); pointer-events: none; }
+.aevum-apply__select { cursor: pointer; padding-right: 44px; }
+.aevum-apply__select option { background: var(--ink-2); color: var(--paper); }
+.aevum-apply__textarea { resize: vertical; min-height: 84px; max-height: 180px; line-height: 1.5; }
+.aevum-apply__phone-wrap { position: relative; display: flex; align-items: center; }
+.aevum-apply__phone-prefix { position: absolute; left: 16px; color: var(--muted); font-size: 16px; pointer-events: none; z-index: 1; }
+.aevum-apply__phone-wrap .aevum-apply__input { padding-left: 54px; }
+.aevum-apply__submit { position: relative; overflow: hidden; width: 100%; margin-top: 26px; padding: 18px 28px; background: var(--gold); color: var(--ink-2); border: none; border-radius: 100px; font-family: 'Cinzel', serif; font-size: .9rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; box-shadow: 0 14px 40px -14px rgba(176,141,46,.8), inset 0 1px 0 rgba(255,255,255,.25); transition: background .3s, transform .15s; }
+.aevum-apply__submit::before { content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent); transform: skewX(-20deg); animation: shine 4.5s ease infinite 1.5s; }
+@keyframes shine { 0% { left: -60%; } 30%, 100% { left: 130%; } }
+.aevum-apply__submit:hover { background: var(--gold-light); }
+.aevum-apply__submit:active { transform: scale(.98); }
+.aevum-apply__submit:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+.aevum-apply__submit:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 4px; }
+.aevum-apply__status { text-align: center; margin-top: 14px; font-size: .85rem; min-height: 20px; }
+.aevum-apply__status--error { color: #e07c5a; }
+.aevum-apply__status--success { color: var(--gold-light); }
+.aevum-apply__success { display: none; text-align: center; padding: 40px 10px; }
+.aevum-apply__success-icon { width: 64px; height: 64px; border: 1px solid var(--gold-light); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px; color: var(--gold-light); box-shadow: 0 0 30px rgba(216,185,94,.3); }
+.aevum-apply__success h3 { font-family: 'Cinzel', serif; font-weight: 400; font-size: 1.5rem; margin-bottom: 12px; color: #fff; }
+.aevum-apply__success p { color: var(--soft); font-size: .95rem; line-height: 1.6; }
+.aevum-apply__footer { text-align: center; margin-top: 26px; font-size: .8rem; color: var(--muted); line-height: 1.5; }
+@media (max-width: 480px) { body { padding: 86px 14px 40px; } .aevum-apply__card { padding: 26px 18px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .in { opacity: 1; transform: none; } }
 </style>
 </head>
 <body>
+<nav class="topbar"><a href="/aevum/" class="back">&larr; AEVUM</a><a href="/aevum/">Niramaya</a></nav>
 
 <div class="aevum-apply">
 
   <!-- Header -->
-  <header class="aevum-apply__header">
+  <header class="aevum-apply__header in">
     <div class="aevum-apply__brand">AEVUM</div>
     <h1 class="aevum-apply__title" id="aevum-cohort-title">Apply</h1>
-    <p class="aevum-apply__subtitle">Your journey can start here. Apply to AEVUM, our guided 31-day metabolic reset. We begin with a private conversation to understand where you are today, and whether this is the right step forward.</p>
+    <p class="aevum-apply__subtitle">Your journey starts here. We begin with a private conversation to understand where you are today, and whether AEVUM is the right step for you.</p>
     <div class="aevum-apply__badge">
       <span class="aevum-apply__badge-dot"></span>
       <span id="aevum-seats">Limited places</span>
@@ -436,10 +99,10 @@
   </header>
 
   <!-- Pricing -->
-  <div class="aevum-apply__pricing" id="aevum-pricing">
+  <div class="aevum-apply__pricing in d1" id="aevum-pricing">
     <div class="aevum-apply__pricing-label" id="aevum-pricing-label">Program investment</div>
     <div class="aevum-apply__pricing-amount" id="aevum-pricing-amount">S$2,480</div>
-    <p class="aevum-apply__pricing-note" id="aevum-pricing-note">Everything included. 31 days. Personally guided.</p>
+    <p class="aevum-apply__pricing-note" id="aevum-pricing-note">Chef-made meals, your kit, daily coaching and one month of Rebalance. Everything included.</p>
   </div>
 
   <!-- Past Editions -->
@@ -449,7 +112,7 @@
   </div>
 
   <!-- Form Card -->
-  <div class="aevum-apply__card">
+  <div class="aevum-apply__card in d2">
     <form id="aevum-form">
 
       <!-- Full Name -->
