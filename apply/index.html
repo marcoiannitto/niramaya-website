@@ -439,7 +439,7 @@
   <div class="aevum-apply__pricing" id="aevum-pricing">
     <div class="aevum-apply__pricing-label" id="aevum-pricing-label">Program investment</div>
     <div class="aevum-apply__pricing-amount" id="aevum-pricing-amount">S$2,480</div>
-    <p class="aevum-apply__pricing-note">Everything included. 31 days. Personally guided.</p>
+    <p class="aevum-apply__pricing-note" id="aevum-pricing-note">Everything included. 31 days. Personally guided.</p>
   </div>
 
   <!-- Past Editions -->
@@ -491,6 +491,12 @@
         <textarea class="aevum-apply__textarea" id="aevum-motivation" name="motivation" placeholder="What are you hoping to change?" rows="3"></textarea>
       </div>
 
+      <!-- Invitation code -->
+      <div class="aevum-apply__field">
+        <label class="aevum-apply__label" for="aevum-invite">Invitation code <span style="color: var(--muted-dk); font-size: 0.7rem; text-transform: none; letter-spacing: 0;">(optional)</span></label>
+        <input class="aevum-apply__input" type="text" id="aevum-invite" name="invite_code" placeholder="If you received one" autocomplete="off" maxlength="40" style="text-transform: uppercase;">
+      </div>
+
       <!-- Referral -->
       <div class="aevum-apply__field">
         <label class="aevum-apply__label" for="aevum-referred">Referred by someone? <span style="color: var(--muted-dk); font-size: 0.7rem; text-transform: none; letter-spacing: 0;">(optional)</span></label>
@@ -519,7 +525,7 @@
     </div>
   </div>
 
-  <p class="aevum-apply__footer">By applying, you're expressing interest. No commitment, no payment at this stage.</p>
+  <p class="aevum-apply__footer" id="aevum-footer">By applying, you're expressing interest. No commitment, no payment at this stage.</p>
 </div>
 
 <script>
@@ -530,6 +536,30 @@ const form = document.getElementById('aevum-form');
 const status = document.getElementById('aevum-status');
 const submitBtn = document.getElementById('aevum-submit');
 const successEl = document.getElementById('aevum-success');
+
+// Private invitation (?invite=CODE or typed). Keep INVITES in sync with aevum/index.html
+const INVITES = {
+  FOUNDER26: { price: 1980, deposit: 500, places: 6, until: '2026-12-23T23:59:59+08:00', untilLabel: '23 December', open: true }
+};
+const inviteInput = document.getElementById('aevum-invite');
+inviteInput.value = (new URLSearchParams(location.search).get('invite') || '').trim().toUpperCase();
+const pricingDefault = {};
+['aevum-pricing-label', 'aevum-pricing-amount', 'aevum-pricing-note', 'aevum-footer'].forEach((id) => { pricingDefault[id] = document.getElementById(id).textContent; });
+function activeInvite() {
+  const code = inviteInput.value.trim().toUpperCase();
+  const inv = INVITES[code];
+  return inv && inv.open && Date.now() <= Date.parse(inv.until) ? Object.assign({ code }, inv) : null;
+}
+function applyInvite() {
+  const ids = ['aevum-pricing-label', 'aevum-pricing-amount', 'aevum-pricing-note', 'aevum-footer'];
+  const inv = activeInvite();
+  if (!inv) { ids.forEach((id) => { document.getElementById(id).textContent = pricingDefault[id]; }); return; }
+  document.getElementById('aevum-pricing-label').textContent = 'Founding rate, by invitation';
+  document.getElementById('aevum-pricing-amount').textContent = 'S$' + inv.price.toLocaleString('en-SG');
+  document.getElementById('aevum-pricing-note').textContent = 'Until ' + inv.untilLabel + '. Limited to ' + inv.places + ' places. A S$' + inv.deposit + ' deposit reserves yours.';
+  document.getElementById('aevum-footer').textContent = 'No payment on this form. We will send the deposit details on WhatsApp.';
+}
+inviteInput.addEventListener('input', applyInvite);
 
 // Live cohort from the admin: name, dates, price, places left
 (async () => {
@@ -562,6 +592,8 @@ const successEl = document.getElementById('aevum-success');
       if (c.price != null) {
         document.getElementById('aevum-pricing-label').textContent = c.name + ' rate';
         document.getElementById('aevum-pricing-amount').textContent = 'S$' + Number(c.price).toLocaleString('en-SG');
+        pricingDefault['aevum-pricing-label'] = c.name + ' rate';
+        pricingDefault['aevum-pricing-amount'] = 'S$' + Number(c.price).toLocaleString('en-SG');
       }
     } else {
       seatsEl.textContent = 'Next cohort opening soon';
@@ -576,6 +608,9 @@ const successEl = document.getElementById('aevum-success');
       document.getElementById('aevum-editions').style.display = 'block';
     }
   } catch (e) { /* keep fallback text */ }
+  finally {
+    applyInvite();
+  }
 })();
 
 // Button wording follows the choice
@@ -599,8 +634,12 @@ form.addEventListener('submit', async (e) => {
     readiness: document.getElementById('aevum-cohort').value === 'none' ? 'Just browsing' : (document.getElementById('aevum-cohort').selectedOptions[0] || {}).textContent,
     motivation: document.getElementById('aevum-motivation').value.trim(),
     referred_by: document.getElementById('aevum-referred').value.trim(),
+    invite_code: (activeInvite() || {}).code || inviteInput.value.trim().toUpperCase(),
     website: document.getElementById('aevum-website').value
   };
+
+  const invUsed = activeInvite();
+  if (invUsed) data.readiness += ' · Invite ' + invUsed.code + ' (S$' + invUsed.price + ')';
 
   try {
     // Admin (CRM + follow-up task + email) and Formspree (backup email) in parallel. Success if either worked.
@@ -626,6 +665,10 @@ form.addEventListener('submit', async (e) => {
     if (data.cohort_id === 'none') {
       document.getElementById('aevum-success-title').textContent = "You're on the list";
       document.getElementById('aevum-success-text').textContent = "We'll keep you posted on the next cohort via WhatsApp. No commitment.";
+    }
+    if (invUsed && data.cohort_id !== 'none') {
+      document.getElementById('aevum-success-title').textContent = 'Thank you';
+      document.getElementById('aevum-success-text').textContent = "We'll message you on WhatsApp within 48 hours with the deposit details to reserve your founding place.";
     }
     form.style.display = 'none';
     successEl.style.display = 'block';

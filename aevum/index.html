@@ -344,6 +344,17 @@ p { color: var(--ink-soft); }
   .hero { padding: 80px 16px 60px; }
   .proof__stats { gap: 24px; }
 }
+
+/* Text-only testimonial card (no photos) */
+.rcard--text { grid-template-columns: 1fr; text-align: center; }
+.rcard--text .rcard__info { align-items: center; max-width: 520px; margin: 0 auto; }
+.rcard__stat-sub { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.06em; margin: -14px 0 20px; }
+/* PLACEHOLDER marker: visible on purpose so it can never ship unnoticed */
+.is-placeholder { outline: 1px dashed #c0392b; outline-offset: 6px; position: relative; }
+.is-placeholder::before { content: "PLACEHOLDER QUOTE"; position: absolute; top: -22px; left: 0; font: 600 10px/1 sans-serif; letter-spacing: .1em; color: #c0392b; }
+/* Private invitation */
+.invite-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; text-align: center; padding: 12px 16px; background: rgba(15,14,13,.92); border-top: 1px solid rgba(216,185,94,.35); color: var(--gold-light, #d8b95e); font-family: var(--font-heading); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.invite-bar[hidden] { display: none; }
 </style>
 </head>
 <body>
@@ -362,6 +373,8 @@ p { color: var(--ink-soft); }
 </nav>
 
 <!-- ═══ HERO ═══ -->
+<div class="invite-bar" id="invite-bar" hidden></div>
+
 <header class="hero">
   <div class="hero-bg">
     <video autoplay muted loop playsinline preload="metadata" poster="../Images/landing/bg-event.jpg">
@@ -566,10 +579,42 @@ p { color: var(--ink-soft); }
         </div>
       </div>
 
+      <div class="rcard rv">
+        <div class="rcard__photos">
+          <div class="rcard__photo">
+            <img src="../Images/landing/joanne-before-side.jpg" alt="Before" loading="lazy">
+            <div class="rcard__photo-label">Before</div>
+          </div>
+          <div class="rcard__photo">
+            <img src="../Images/landing/joanne-after-side.jpg" alt="After" loading="lazy">
+            <div class="rcard__photo-label">After</div>
+          </div>
+        </div>
+        <div class="rcard__info">
+          <div class="rcard__stat">-4.0 kg</div>
+          <div class="rcard__stat-label">Weight</div>
+          <p class="rcard__stat-sub">-5 cm waist · 15-day Reset</p>
+          <!-- TODO: replace with Joanne's own words once received -->
+          <p class="rcard__quote is-placeholder">"The results were encouraging from the very first days. Real food, and delicious, made it so much easier than anything I had tried."</p>
+          <p class="rcard__name">Joanne, 61</p>
+        </div>
+      </div>
+
+      <div class="rcard rcard--text rv">
+        <div class="rcard__info">
+          <div class="rcard__stat">-3.4 kg</div>
+          <div class="rcard__stat-label">Weight</div>
+          <p class="rcard__stat-sub">-7 cm waist · 10-day Reset</p>
+          <!-- TODO: replace with Bill's own words once received -->
+          <p class="rcard__quote is-placeholder">"Day eleven was the first day I really felt hungry. You really have a good product."</p>
+          <p class="rcard__name">Bill, 68</p>
+        </div>
+      </div>
+
     </div>
 
     <div class="results__footer rv">
-      <p>Past AEVUM participants. Individual results vary.</p>
+      <p>Every AEVUM participant so far. Individual results vary.</p>
     </div>
   </div>
 </section>
@@ -793,6 +838,30 @@ function onScroll() {
 window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
+/* === Private invitation (?invite=CODE). Keep INVITES in sync with apply/index.html === */
+var INVITES = {
+  FOUNDER26: { price: 1980, deposit: 500, places: 6, until: '2026-12-23T23:59:59+08:00', untilLabel: '23 December', open: true }
+};
+var inviteCode = (new URLSearchParams(location.search).get('invite') || '').trim().toUpperCase();
+var invite = INVITES[inviteCode];
+var inviteOk = !!(invite && invite.open && Date.now() <= Date.parse(invite.until));
+function applyInvite() {
+  if (!inviteCode) return;
+  var bar = document.getElementById('invite-bar');
+  if (!inviteOk) { bar.textContent = 'This invitation has closed'; bar.hidden = false; return; }
+  bar.textContent = 'Private invitation · Founding rate S$' + invite.price.toLocaleString('en-SG') + ' until ' + invite.untilLabel;
+  bar.hidden = false;
+  document.getElementById('price-amount').textContent = 'S$' + invite.price.toLocaleString('en-SG');
+  document.getElementById('price-label').textContent = 'Founding rate, by invitation. Until ' + invite.untilLabel + '.';
+  document.getElementById('aevum-price-seats').textContent = 'Limited to ' + invite.places + ' places · S$' + invite.deposit + ' deposit reserves yours';
+  document.querySelectorAll('a[href^="/apply/"]').forEach(function(a) {
+    var u = new URL(a.getAttribute('href'), location.origin);
+    u.searchParams.set('invite', inviteCode);
+    a.setAttribute('href', u.pathname + u.search);
+  });
+}
+applyInvite();
+
 /* === Live cohort from the admin (tasks.niramaya.sg): name, dates, price, places left === */
 (async function() {
   var API = 'https://tasks.niramaya.sg/api/public/cohort';
@@ -814,6 +883,7 @@ onScroll();
     hero.hidden = false;
     document.querySelectorAll('.js-apply-label').forEach(function(el) { el.textContent = c.full ? 'Join the waitlist' : 'Apply for ' + c.name; });
   } catch (e) { /* keep the static fallback text */ }
+  finally { applyInvite(); }
 })();
 </script>
 
