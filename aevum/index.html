@@ -465,6 +465,7 @@ p { color: var(--ink-soft); }
 .sum__n { display: block; font-family: var(--font-heading); font-size: clamp(2rem, 6vw, 3.6rem); line-height: 1; }
 .sum__l { display: block; margin-top: 10px; font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
 .wall { display: grid; gap: 16px; margin-top: 56px; grid-template-columns: repeat(4, minmax(0,1fr)); }
+@media (min-width: 901px) { .wall .fc { aspect-ratio: 3 / 5; } }
 @media (max-width: 900px) { .wall { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 74%; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 24px 16px; margin-left: -24px; margin-right: -24px; scrollbar-width: none; } .wall::-webkit-scrollbar { display: none; } .fc { scroll-snap-align: center; } }
 .fc { position: relative; display: block; aspect-ratio: 2 / 3; perspective: 1200px; border: 0; padding: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; transition-delay: var(--d); }
 .fc__in { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 1s var(--ease-out); }
@@ -490,7 +491,7 @@ p { color: var(--ink-soft); }
 .fc__ba figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 8px 0 5px; text-align: center; font-size: 8.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); background: linear-gradient(0deg, rgba(15,14,13,.85), transparent); }
 .fc__chart { margin-bottom: 0 !important; }
 .fc__meta { font-size: .72rem; color: var(--muted); } .fc__meta b { color: var(--gold-light); font-weight: 500; }
-.fc__q { font-family: var(--font-heading); font-style: italic; font-size: .82rem; line-height: 1.45; color: var(--ink-soft); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 7; -webkit-box-orient: vertical; }
+.fc__q { font-family: var(--font-heading); font-style: italic; font-size: 13px; line-height: 1.42; color: var(--ink-soft); }
 .fc__back .fc__name { margin-top: auto; font-size: .9rem; }
 .fc--you .fc__front { justify-content: center; align-items: flex-start; border: 1px dashed rgba(216,185,94,.55); background: radial-gradient(120% 70% at 50% 0%, rgba(216,185,94,.16), transparent 60%), #141311; }
 .fc--you .fc__front::after { display: none; }
@@ -533,6 +534,8 @@ p { color: var(--ink-soft); }
 }
 .price__public { font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-top: 10px; }
 .price__invite-note { max-width: 440px; margin: 0 auto; }
+.fc__chart, .fc__ba { flex-shrink: 0; }
+.fc__chart .ccard__chartcap { display: none; }
 </style>
 </head>
 <body class="loading">
@@ -809,8 +812,8 @@ p { color: var(--ink-soft); }
               </svg>
               <span class="ccard__chartcap">From the Niramaya app</span>
             </div>
-              <span class="fc__meta"><b>-4.5 kg</b> weight · -8 cm waist · first 18 days</span>
-              <p class="fc__q">"It's surprisingly easy to follow the program. I'm extremely pleased with the results."</p>
+              <span class="fc__meta"><b>-4.5 kg</b> weight · -8 cm waist · first 18 days · from the Niramaya app</span>
+              <p class="fc__q">"I was excited to learn about this new program, and it was the right timing as I had become frustrated over my weight. The protocol was easy to follow. The first three days were the toughest, after that the hunger disappeared. I was able to hit my target weight and now continue to maintain it using the intelligent app."</p>
               <span class="fc__name">Bill, 68</span>
             </span>
           </span>
@@ -1189,6 +1192,12 @@ p { color: var(--ink-soft); }
   if (fine) fcs.forEach(function (c) { c.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'mouse') return; c._hover = true; fcs.forEach(function (o) { if (o !== c) o.classList.remove('flip'); }); c.classList.add('flip'); }); c.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'mouse') return; c._hover = false; c.classList.remove('flip'); }); });
   new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) startAuto(); else stopAuto(); }); }, { threshold: .35 }).observe(wall);
 
+
+
+  /* shrink long quotes until the back of each card fits */
+  function fitBacks() { $$('.fc__back', wall).forEach(function (b) { var q = b.querySelector('.fc__q'); if (!q) return; var f = 13; q.style.fontSize = f + 'px';
+    while (b.scrollHeight > b.clientHeight + 1 && f > 10) { f -= .5; q.style.fontSize = f + 'px'; } }); }
+  fitBacks(); window.addEventListener('resize', fitBacks); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitBacks);
 
   /* mobile: swipe progress under the wall */
   var wallFill = $('#wallFill'), wallK = $('#wallK'), allCards = $$('.fc', wall);
