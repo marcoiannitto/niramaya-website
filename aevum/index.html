@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- v.4.2.2 | 2026-12-30 | Cohort shows the start date only -->
 <!-- v.4.2.1 | 2026-12-30 | Program length in weeks -->
 <!-- v.4.2.0 | 2026-12-30 | Search title, canonical, structured data, supplement lines, expired invite removed -->
 <!-- v.4.1.0 | 2026-12-30 | Prima, Forma and Summa with prices, who should not join, new closing line -->
@@ -1403,7 +1404,7 @@ applyInvite();
     var left = c.full ? 'Full. Apply for the waitlist' : (c.seats_left != null ? c.seats_left + (c.seats_left === 1 ? ' place left' : ' places left') : 'Limited places');
     seatsEl.textContent = left + (c.apply_by && !c.full ? ' · Apply by ' + day(c.apply_by) : '');
     var hero = document.getElementById('hero-cohort');
-    hero.textContent = [c.name, c.start_date && c.end_date ? day(c.start_date) + ' to ' + day(c.end_date) : '', c.full ? 'Waitlist open' : (c.seats_left != null ? left : '')].filter(Boolean).join(' · ');
+    hero.textContent = [c.name, c.start_date ? 'Starts ' + day(c.start_date) : '', c.full ? 'Waitlist open' : (c.seats_left != null ? left : '')].filter(Boolean).join(' · ');
     hero.hidden = false;
     document.querySelectorAll('.js-next-name').forEach(function (el) { el.textContent = c.name; });
     document.getElementById('next-cohort-meta').textContent = c.full ? 'Waitlist open' : (c.start_date ? 'Starts ' + day(c.start_date) : 'Now open');

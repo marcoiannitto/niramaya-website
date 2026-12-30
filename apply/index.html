@@ -247,7 +247,7 @@ inviteInput.addEventListener('input', applyInvite);
         const o = document.createElement('option');
         o.value = x.id;
         const left = x.full ? 'full, join the waitlist' : (x.seats_left != null ? x.seats_left + (x.seats_left === 1 ? ' place left' : ' places left') : '');
-        o.textContent = [x.name, x.start_date && x.end_date ? day(x.start_date) + ' to ' + day(x.end_date) : '', left].filter(Boolean).join(' · ');
+        o.textContent = [x.name, x.start_date ? 'Starts ' + day(x.start_date) : '', left].filter(Boolean).join(' · ');
         if (wanted && (wanted === x.id || wanted.toLowerCase() === x.name.toLowerCase())) o.selected = true;
         sel.insertBefore(o, none);
       });
