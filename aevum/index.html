@@ -1,11 +1,86 @@
 <!DOCTYPE html>
+<!-- v.4.2.0 | 2026-12-30 | Search title, canonical, structured data, supplement lines, expired invite removed -->
 <!-- v.4.1.0 | 2026-12-30 | Prima, Forma and Summa with prices, who should not join, new closing line -->
 <!-- v.4.0.0 | 2026-12-12 | Journey restructure (Reset, Stabilization, Rebalance), cohort timeline, motion system -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>AEVUM | Metabolic Reset Program by Niramaya</title>
+<title>AEVUM | Metabolic Reset Program in Singapore</title>
+<link rel="canonical" href="https://niramaya.sg/aevum/">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://niramaya.sg/#organization",
+   "name": "Niramaya",
+   "url": "https://niramaya.sg/",
+   "logo": "https://niramaya.sg/Images/Logo/Niramaya-logo-new.png",
+   "slogan": "The science of balance.",
+   "address": {
+    "@type": "PostalAddress",
+    "addressCountry": "SG"
+   },
+   "founder": {
+    "@id": "https://niramaya.sg/#marco"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://niramaya.sg/#marco",
+   "name": "Marco Iannitto",
+   "jobTitle": "Founder",
+   "worksFor": {
+    "@id": "https://niramaya.sg/#organization"
+   }
+  },
+  {
+   "@type": "Service",
+   "@id": "https://niramaya.sg/aevum/#service",
+   "name": "AEVUM",
+   "serviceType": "Metabolic reset program",
+   "url": "https://niramaya.sg/aevum/",
+   "image": "https://niramaya.sg/Images/landing/og-aevum-v4.jpg",
+   "description": "A guided metabolic reset in Singapore in three stages: Reset, Stabilization and Rebalance. Chef-made meals during the Reset, daily coaching and the Niramaya app.",
+   "provider": {
+    "@id": "https://niramaya.sg/#organization"
+   },
+   "areaServed": {
+    "@type": "Country",
+    "name": "Singapore"
+   },
+   "offers": [
+    {
+     "@type": "Offer",
+     "name": "Prima",
+     "price": 2480,
+     "priceCurrency": "SGD",
+     "description": "28 days: 10-day Reset, 18-day Stabilization, 1 month of Rebalance",
+     "url": "https://niramaya.sg/aevum/"
+    },
+    {
+     "@type": "Offer",
+     "name": "Forma",
+     "price": 2880,
+     "priceCurrency": "SGD",
+     "description": "35 days: 14-day Reset, 21-day Stabilization, 2 months of Rebalance",
+     "url": "https://niramaya.sg/aevum/"
+    },
+    {
+     "@type": "Offer",
+     "name": "Summa",
+     "price": 3580,
+     "priceCurrency": "SGD",
+     "description": "42 days: 21-day Reset, 21-day Stabilization, 3 months of Rebalance",
+     "url": "https://niramaya.sg/aevum/"
+    }
+   ]
+  }
+ ]
+}
+</script>
 <meta name="description" content="AEVUM, a guided metabolic reset in Singapore. Chef-made meals at your door, daily coaching, and a nutrition team after. Limited places per cohort.">
 <meta property="og:title" content="AEVUM | Metabolic Reset Program">
 <meta property="og:description" content="A guided reset. Chef-made meals, daily coaching, and a nutrition team after. Limited places per cohort.">
@@ -911,9 +986,9 @@ p { color: var(--ink-soft); }
             <p class="proto__lead rv">The Reset runs on a protocol, not a diet. Three formulas, engineered as one system to work with your food. Each with a single purpose.</p>
           </div>
           <div class="proto__grid">
-            <div class="pc rv"><span class="pc__line"></span><div class="pc__id">A-17</div><div class="pc__job">Protects your muscle.</div></div>
-            <div class="pc rv rv-d1"><span class="pc__line"></span><div class="pc__id">E-08</div><div class="pc__job">Keeps your energy steady.</div></div>
-            <div class="pc rv rv-d2"><span class="pc__line"></span><div class="pc__id">V-01</div><div class="pc__job">Covers what your body needs.</div></div>
+            <div class="pc rv"><span class="pc__line"></span><div class="pc__id">A-17</div><div class="pc__job">With every meal.</div></div>
+            <div class="pc rv rv-d1"><span class="pc__line"></span><div class="pc__id">E-08</div><div class="pc__job">Morning and evening.</div></div>
+            <div class="pc rv rv-d2"><span class="pc__line"></span><div class="pc__id">V-01</div><div class="pc__job">Once a day.</div></div>
           </div>
           <div class="proto__foot">
             <p class="rv"><b>Sized to you</b>Portions and protein are set to your body weight.</p>
@@ -1286,7 +1361,6 @@ p { color: var(--ink-soft); }
 
 /* === Private invitation (?invite=CODE). Keep INVITES in sync with apply/index.html === */
 var INVITES = {
-  FOUNDER26: { price: 1980, deposit: 500, places: 6, until: '2026-12-23T23:59:59+08:00', untilLabel: '23 December', cohortLabel: 'January Reset', open: true }
 };
 var inviteCode = (new URLSearchParams(location.search).get('invite') || '').trim().toUpperCase();
 var invite = INVITES[inviteCode];

@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Apply for AEVUM | Niramaya</title>
+<link rel="canonical" href="https://niramaya.sg/apply/">
 <meta name="description" content="Apply for a place in the AEVUM program. Limited seats per cohort.">
 <meta property="og:title" content="Apply for AEVUM | Niramaya">
 <meta property="og:description" content="A guided metabolic reset. Chef-made meals, daily coaching and a nutrition team after. Limited places per cohort.">
@@ -177,7 +178,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-event
       <!-- Submit -->
       <button class="aevum-apply__submit" type="submit" id="aevum-submit">Submit your application</button>
 
-      <p class="aevum-apply__privacy">We use your details to review your application and to contact you about AEVUM. They are kept in our client system, and a copy reaches us by email through our form provider, Formspree. To see, correct or delete your details, message us on <a href="https://wa.me/6589255810">WhatsApp, +65 8925 5810</a>.</p>
+      <p class="aevum-apply__privacy">Niramaya is run by TechDel Pte Ltd, Singapore, which is responsible for your details. We use them to review your application and to contact you about AEVUM. They are kept in our client system, and a copy reaches us by email through our form provider, Formspree. To see, correct or delete your details, message us on <a href="https://wa.me/6589255810">WhatsApp, +65 8925 5810</a>.</p>
 
       <div class="aevum-apply__status" id="aevum-status"></div>
     </form>
@@ -206,7 +207,6 @@ const successEl = document.getElementById('aevum-success');
 
 // Private invitation (?invite=CODE or typed). Keep INVITES in sync with aevum/index.html
 const INVITES = {
-  FOUNDER26: { price: 1980, deposit: 500, places: 6, until: '2026-12-23T23:59:59+08:00', untilLabel: '23 December', cohortLabel: 'January Reset', open: true }
 };
 const inviteInput = document.getElementById('aevum-invite');
 inviteInput.value = (new URLSearchParams(location.search).get('invite') || '').trim().toUpperCase();
