@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- v.4.1.0 | 2026-12-30 | Prima, Forma and Summa with prices, who should not join, new closing line -->
 <!-- v.4.0.0 | 2026-12-12 | Journey restructure (Reset, Stabilization, Rebalance), cohort timeline, motion system -->
 <html lang="en">
 <head>
@@ -534,6 +535,20 @@ p { color: var(--ink-soft); }
 }
 .price__public { font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-top: 10px; }
 .price__invite-note { max-width: 440px; margin: 0 auto; }
+/* three programs */
+.pcard { max-width: 860px; }
+.tiers { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 26px; }
+.tier { padding: 8px 14px; }
+.tier + .tier { border-left: 1px solid var(--line-gold); }
+.tier__name { font-size: 1.1rem; letter-spacing: .12em; color: #fff; margin-bottom: 12px; }
+.tier__price { font-family: var(--font-heading); font-size: 2rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.tier__days { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-light); margin: 12px 0 10px; }
+.tier__line { font-size: .92rem; line-height: 1.7; color: var(--ink-soft); }
+@media (max-width: 760px) {
+  .tiers { grid-template-columns: 1fr; }
+  .tier { padding: 26px 0; }
+  .tier + .tier { border-left: 0; border-top: 1px solid var(--line-gold); }
+}
 .fc__chart, .fc__ba { flex-shrink: 0; }
 .fc__chart .ccard__chartcap { display: none; }
 </style>
@@ -845,19 +860,19 @@ p { color: var(--ink-soft); }
     <span class="ey rv">The journey</span>
     <h2 class="journey__title split">Three stages. One direction.</h2>
     <div class="div-gold div-gold--c rv"></div>
-    <p class="journey__lead rv">AEVUM is not ten days of discipline. It's a journey you start, and we walk it with you, every step.</p>
+    <p class="journey__lead rv">AEVUM is not a few days of discipline. It's a journey you start, and we walk it with you, every step.</p>
   </div>
 
   <div class="overview">
-    <a href="#stop-reset" class="ov rv"><span class="ov__n">1</span><div class="ov__name">Reset</div><span class="ov__dur">10 days</span><p class="ov__line">Your body resets. Chef-made meals, your kit and daily coaching, all handled.</p><span class="ov__arrow"></span></a>
-    <a href="#stop-stabilization" class="ov rv rv-d1"><span class="ov__n">2</span><div class="ov__name">Stabilization</div><span class="ov__dur">3 weeks</span><p class="ov__line">The result becomes yours. The strict limit ends and food returns.</p><span class="ov__arrow"></span></a>
+    <a href="#stop-reset" class="ov rv"><span class="ov__n">1</span><div class="ov__name">Reset</div><span class="ov__dur">10 to 21 days</span><p class="ov__line">Your body resets. Chef-made meals, your kit and daily coaching, all handled.</p><span class="ov__arrow"></span></a>
+    <a href="#stop-stabilization" class="ov rv rv-d1"><span class="ov__n">2</span><div class="ov__name">Stabilization</div><span class="ov__dur">18 to 21 days</span><p class="ov__line">The result becomes yours. The strict limit ends and food returns.</p><span class="ov__arrow"></span></a>
     <a href="#stop-rebalance" class="ov rv rv-d2"><span class="ov__n">3</span><div class="ov__name">Rebalance</div><span class="ov__dur">Ongoing</span><p class="ov__line">Life comes back. Your nutrition team stays with you.</p><span class="ov__arrow"></span></a>
   </div>
 
   <div class="rail" id="rail">
     <div class="rail__in">
-      <div class="rail__step" data-step="0">Reset<small>10 days</small></div>
-      <div class="rail__step" data-step="1">Stabilization<small>3 weeks</small></div>
+      <div class="rail__step" data-step="0">Reset<small>10 to 21 days</small></div>
+      <div class="rail__step" data-step="1">Stabilization<small>18 to 21 days</small></div>
       <div class="rail__step" data-step="2">Rebalance<small>Ongoing</small></div>
       <div class="rail__bar"><div class="rail__fill" id="railFill"></div></div>
     </div>
@@ -869,7 +884,7 @@ p { color: var(--ink-soft); }
       <div class="stop__num" data-parallax="-0.12">01</div>
       <div class="w stop__grid">
         <div class="stop__text">
-          <div class="stop__k rv">Reset · 10 days</div>
+          <div class="stop__k rv">Reset · 10, 14 or 21 days</div>
           <h3 class="stop__title split">Your body switches.</h3>
           <div class="stop__body">
             <p class="rv">Chef-made meals arrive at your door every day, from whole, natural ingredients, portioned to your body. You choose them in the app. You don't cook, count or guess.</p>
@@ -914,7 +929,7 @@ p { color: var(--ink-soft); }
       <div class="stop__num" data-parallax="-0.12">02</div>
       <div class="w stop__grid">
         <div class="stop__text">
-          <div class="stop__k rv">Stabilization · 3 weeks</div>
+          <div class="stop__k rv">Stabilization · 18 or 21 days</div>
           <h3 class="stop__title split">The result becomes yours.</h3>
           <div class="stop__body">
             <p class="rv">This is where we lock it in. The strict calorie limit ends, and your body learns to hold its new balance.</p>
@@ -952,7 +967,7 @@ p { color: var(--ink-soft); }
               <li>A monthly 20-minute call with your nutritionist</li>
               <li>The Niramaya app, every day</li>
             </ul>
-            <p class="stop__note rv"><b>One month included.</b> Continue at S$149 a month.</p>
+            <p class="stop__note rv"><b>One, two or three months included, depending on your program.</b> Continue at S$149 a month.</p>
           </div>
         </div>
         <div class="stop__media">
@@ -988,8 +1003,8 @@ p { color: var(--ink-soft); }
   <div class="manifesto">
     <div class="orb"></div>
     <div class="w">
-      <h2 class="manifesto__line split">Most programs end when the weight comes off.</h2>
-      <h2 class="manifesto__line"><span class="gold-text split">AEVUM starts there.</span></h2>
+      <h2 class="manifesto__line split">Steer your life.</h2>
+      <h2 class="manifesto__line"><span class="gold-text split">Don't get steered by it.</span></h2>
       <p class="manifesto__sub rv">Your only job is to commit. <b>Everything else, we handle.</b></p>
     </div>
   </div>
@@ -1018,11 +1033,16 @@ p { color: var(--ink-soft); }
   <div class="w">
     <div class="pcard rv">
       <span class="ey" id="price-ey">Your journey</span>
-      <div class="price__amount gold-text" id="price-amount">S$2,480</div>
+      <div class="tiers" id="price-tiers">
+        <div class="tier"><h3 class="tier__name">Prima</h3><div class="tier__price gold-text">S$2,480</div><p class="tier__days">28 days</p><p class="tier__line">10-day Reset<br>18-day Stabilization<br>1 month of Rebalance</p></div>
+        <div class="tier"><h3 class="tier__name">Forma</h3><div class="tier__price gold-text">S$2,880</div><p class="tier__days">35 days</p><p class="tier__line">14-day Reset<br>21-day Stabilization<br>2 months of Rebalance</p></div>
+        <div class="tier"><h3 class="tier__name">Summa</h3><div class="tier__price gold-text">S$3,580</div><p class="tier__days">42 days</p><p class="tier__line">21-day Reset<br>21-day Stabilization<br>3 months of Rebalance</p></div>
+      </div>
+      <div class="price__amount gold-text" id="price-amount" hidden></div>
       <p class="price__public" id="price-public" hidden></p>
       <p class="price__desc">Meals. Coaching. Your nutrition team. Nothing left for you to arrange.</p>
       <ul class="incl">
-        <li>Chef-made meals during Reset</li><li>A-17, E-08, V-01</li><li>Scale</li><li>Daily coaching</li><li>One month of Rebalance</li><li>The Niramaya app</li>
+        <li>Chef-made meals during Reset</li><li>A-17, E-08, V-01</li><li>Scale</li><li>Daily coaching</li><li>Rebalance</li><li>The Niramaya app</li>
       </ul>
       <h3 class="price__early-label" id="price-label">Limited places per cohort.</h3>
       <div class="price__badge" id="aevum-price-badge"><span class="price__badge-dot"></span><span id="aevum-price-seats">Limited places</span></div>
@@ -1037,6 +1057,8 @@ p { color: var(--ink-soft); }
     <h2 class="suit__title split">Not for everyone.</h2>
     <div class="suit__body rv">
       <p>For people who've built everything except the time to rebuild themselves.</p>
+      <p>AEVUM is not for you if you are pregnant or breastfeeding, if you are underweight, or if you have had an eating disorder.</p>
+      <p>If you have diabetes, or a kidney, liver, heart or gallbladder condition, or if you take regular medication, speak to your doctor first. We need their clearance before you start.</p>
       <p>We screen every applicant. This is an application, not a checkout.</p>
     </div>
   </div>
@@ -1276,6 +1298,7 @@ function applyInvite() {
   bar.textContent = 'A private invitation · Founding rate for the ' + invite.cohortLabel;
   bar.hidden = false;
   var pub = window.AEVUM_PUBLIC_PRICE || 2480;
+  document.getElementById('price-tiers').hidden = true; document.getElementById('price-tiers').style.display = 'none'; document.getElementById('price-amount').hidden = false;
   document.getElementById('price-amount').textContent = 'S$' + invite.price.toLocaleString('en-SG');
   var pp = document.getElementById('price-public'); pp.textContent = 'Public rate S$' + pub.toLocaleString('en-SG'); pp.hidden = false;
   var ey = document.getElementById('price-ey'); if (ey) ey.textContent = 'A private invitation';
@@ -1294,14 +1317,13 @@ applyInvite();
   var API = 'https://tasks.niramaya.sg/api/public/cohort';
   var seatsEl = document.getElementById('aevum-price-seats');
   function day(d) { return new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }); }
-  function money(n) { return 'S$' + Number(n).toLocaleString('en-SG', { maximumFractionDigits: 0 }); }
   try {
     var res = await fetch(API);
     if (!res.ok) return;
     var data = await res.json();
     var c = data.cohort;
     if (!c) { seatsEl.textContent = 'Next cohort opening soon'; return; }
-    if (c.price != null) { window.AEVUM_PUBLIC_PRICE = Number(c.price); document.getElementById('price-amount').textContent = money(c.price); }
+    if (c.price != null) { window.AEVUM_PUBLIC_PRICE = Number(c.price); }
     document.getElementById('price-label').textContent = c.name + (c.start_date ? '. Starts ' + day(c.start_date) + '.' : '.');
     var left = c.full ? 'Full. Apply for the waitlist' : (c.seats_left != null ? c.seats_left + (c.seats_left === 1 ? ' place left' : ' places left') : 'Limited places');
     seatsEl.textContent = left + (c.apply_by && !c.full ? ' · Apply by ' + day(c.apply_by) : '');
