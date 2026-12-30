@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Apply for AEVUM | Niramaya</title>
+<link rel="canonical" href="https://niramaya.sg/apply/">
 <meta name="description" content="Apply for a place in the AEVUM program. Limited seats per cohort.">
 <meta property="og:title" content="Apply for AEVUM | Niramaya">
 <meta property="og:description" content="A guided metabolic reset. Chef-made meals, daily coaching and a nutrition team after. Limited places per cohort.">
@@ -70,6 +71,8 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-event
 .aevum-apply__submit:active { transform: scale(.98); }
 .aevum-apply__submit:disabled { opacity: .5; cursor: not-allowed; transform: none; }
 .aevum-apply__submit:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 4px; }
+.aevum-apply__privacy { margin-top: 18px; font-size: .82rem; line-height: 1.55; color: var(--muted); text-align: center; }
+.aevum-apply__privacy a { color: var(--gold-light); }
 .aevum-apply__status { text-align: center; margin-top: 14px; font-size: .85rem; min-height: 20px; }
 .aevum-apply__status--error { color: #e07c5a; }
 .aevum-apply__status--success { color: var(--gold-light); }
@@ -100,9 +103,9 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-event
 
   <!-- Pricing -->
   <div class="aevum-apply__pricing in d1" id="aevum-pricing">
-    <div class="aevum-apply__pricing-label" id="aevum-pricing-label">Program investment</div>
-    <div class="aevum-apply__pricing-amount" id="aevum-pricing-amount">S$2,480</div>
-    <p class="aevum-apply__pricing-note" id="aevum-pricing-note">Chef-made meals, your kit, daily coaching and one month of Rebalance. Everything included.</p>
+    <div class="aevum-apply__pricing-label" id="aevum-pricing-label">Three programs</div>
+    <div class="aevum-apply__pricing-amount" id="aevum-pricing-amount">From S$2,480</div>
+    <p class="aevum-apply__pricing-note" id="aevum-pricing-note">Prima S$2,480 (28 days). Forma S$2,880 (35 days). Summa S$3,580 (42 days). Chef-made meals during the Reset, your kit, coaching and Rebalance included. We help you choose when we speak.</p>
   </div>
 
   <!-- Past Editions -->
@@ -175,6 +178,8 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-event
       <!-- Submit -->
       <button class="aevum-apply__submit" type="submit" id="aevum-submit">Submit your application</button>
 
+      <p class="aevum-apply__privacy">Niramaya is run by TechDel Pte Ltd, Singapore, which is responsible for your details. We use them to review your application and to contact you about AEVUM. They are kept in our client system, and a copy reaches us by email through our form provider, Formspree. To see, correct or delete your details, message us on <a href="https://wa.me/6589255810">WhatsApp, +65 8925 5810</a>.</p>
+
       <div class="aevum-apply__status" id="aevum-status"></div>
     </form>
 
@@ -202,7 +207,6 @@ const successEl = document.getElementById('aevum-success');
 
 // Private invitation (?invite=CODE or typed). Keep INVITES in sync with aevum/index.html
 const INVITES = {
-  FOUNDER26: { price: 1980, deposit: 500, places: 6, until: '2026-12-23T23:59:59+08:00', untilLabel: '23 December', cohortLabel: 'January Reset', open: true }
 };
 const inviteInput = document.getElementById('aevum-invite');
 inviteInput.value = (new URLSearchParams(location.search).get('invite') || '').trim().toUpperCase();
@@ -219,7 +223,7 @@ function applyInvite() {
   if (!inv) { ids.forEach((id) => { document.getElementById(id).textContent = pricingDefault[id]; }); return; }
   document.getElementById('aevum-pricing-label').textContent = 'A private invitation';
   document.getElementById('aevum-pricing-amount').textContent = 'S$' + inv.price.toLocaleString('en-SG');
-  document.getElementById('aevum-pricing-note').textContent = 'Public rate ' + (pricingDefault['aevum-pricing-amount'] || 'S$2,480') + '. Reserved for the people invited personally, for the ' + inv.cohortLabel + ' only. Until ' + inv.untilLabel + ', limited to ' + inv.places + ' places. A S$' + inv.deposit + ' deposit reserves yours.';
+  document.getElementById('aevum-pricing-note').textContent = 'Public rate from S$2,480' + '. Reserved for the people invited personally, for the ' + inv.cohortLabel + ' only. Until ' + inv.untilLabel + ', limited to ' + inv.places + ' places. A S$' + inv.deposit + ' deposit reserves yours.';
   document.getElementById('aevum-footer').textContent = 'No payment on this form. We will send the deposit details on WhatsApp.';
 }
 inviteInput.addEventListener('input', applyInvite);
@@ -252,12 +256,6 @@ inviteInput.addEventListener('input', applyInvite);
       document.getElementById('aevum-cohort-title').textContent = (c.full ? 'Waitlist for ' : 'Apply for ') + c.name;
       const left = c.full ? 'Full. Waitlist open' : (c.seats_left != null ? c.seats_left + (c.seats_left === 1 ? ' place left' : ' places left') : 'Limited places');
       seatsEl.textContent = [left, c.start_date ? 'Starts ' + day(c.start_date) : '', c.apply_by && !c.full ? 'Apply by ' + day(c.apply_by) : ''].filter(Boolean).join(' · ');
-      if (c.price != null) {
-        document.getElementById('aevum-pricing-label').textContent = c.name + ' rate';
-        document.getElementById('aevum-pricing-amount').textContent = 'S$' + Number(c.price).toLocaleString('en-SG');
-        pricingDefault['aevum-pricing-label'] = c.name + ' rate';
-        pricingDefault['aevum-pricing-amount'] = 'S$' + Number(c.price).toLocaleString('en-SG');
-      }
     } else {
       seatsEl.textContent = 'Next cohort opening soon';
     }
